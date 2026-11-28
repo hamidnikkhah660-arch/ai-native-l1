@@ -17,8 +17,8 @@ The source repository and project website are public, and we are actively inviti
 - **Global project site:** https://hamidnikkhah660-arch.github.io/ai-native-l1/
 - **Technology guide:** [Rust Layer-1 architecture and implementation boundaries](technology.html).
 - **Cryptography guide:** [ML-DSA-65, the selected 53-case fixture, hybrid-signature limits](cryptography.html).
-- **Current economics:** [CP-0651: 7B accounting ceiling, 1B owner Genesis allocation and fee-only production](economics.html).
-- **Allocation and release policy:** [CP-0651-A: seven allocation purposes, conditional release controls and public accounting terms](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md).
+- **Current economics:** [CP-0651-A: final 7B allocation schedule and conditional release mechanics](economics.html).
+- **Allocation and release policy:** [CP-0651-A v1.1: five operational allocations, owner Genesis schedule, separate burn reserve and release controls](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md).
 - **Current Public Testnet readiness:** [Public status and ten release safeguards](status.html) — Q6GA v2 authorizes zero-value Public Testnet only. PR #198 remains an unmerged candidate with an empty bootstrap-peer list, unqualified public peer discovery/authenticated inbound identity, and no approved public Seed endpoint. The multi-peer Public Testnet is NOT LAUNCHED.
 - **Latest recovery engineering update (2026-11-27):** developer-reported CP-0795–CP-0807 work includes Railway/Anchor Vault failure-domain findings, Q6PA/QAR2/Noise recovery candidates and local abrupt-process-kill recovery tests (8/8 dedicated; 31/31 Anchor regression). These are local/report-based results, not public-host or production qualification. See the [dated status and remaining acceptance gates](status.html).
 - **Release status:** [Current source branch, test inventory, production blockers](status.html).
@@ -27,10 +27,7 @@ The source repository and project website are public, and we are actively inviti
 - **Technical readiness and sponsorship milestones:** [M0–M6 deliverables, evidence gates, proposal format and zero-budget fallback](docs/QRUN_TECHNICAL_READINESS_AND_SPONSORSHIP_PLAN_V1_2026-10-29.md).
 - **Source and contribution issues:** https://github.com/hamidnikkhah660-arch/ai-native-l1
 - **Latest experimental QRun source (not a production release):** [work branch](https://github.com/hamidnikkhah660-arch/ai-native-l1/tree/work/qzbe-v04-persistent-mining-20261026).
-- **Engineering white paper:** [QuantumZXB Native Coin White Paper v0.3](docs/QUANTUMZXB_NATIVE_COIN_WHITEPAPER_V03.md)
-- **Master roadmap:** [QuantumZXB Engineering & Ecosystem Roadmap v0.3](docs/QUANTUMZXB_MASTER_ROADMAP_V03.md)
 - **Technical review and test evidence:** [CP-0343 report](docs/CP_0343_TECHNICAL_REVIEW_AND_TEST_RESULTS.md)
-- **Latest halving visualization and emission-data checkpoint:** [CP-0349](docs/CP_0349_REPRODUCIBLE_CANDIDATE_HALVING_VISUALIZATION_2026-10-21.md)
 - **Latest full curated source validation:** [CP-0347](docs/CP_0347_PUBLIC_CURATED_CHECKOUT_VALIDATION_2026-10-21.md) - **Latest founder/market-readiness docs:** [CP-0348](docs/CP_0348_FOUNDER_CREDENTIAL_MARKET_READINESS_2026-10-21.md)
 - **Current public release and source-evidence manifest:** [v1.8 manifest](docs/PUBLIC_RELEASE_MANIFEST_V18_2026-10-22.md)
 - **Gate 2 bounded checkpoint/replay reachability finding:** [CP-0379](docs/CP_0379_GATE2_PFM4_BOUNDED_CHECKPOINT_DESIGN_2026-10-22.md) — durable logical height, retained archive, retarget history, halving, and trust requirements; no production cap changes.
@@ -42,7 +39,6 @@ The source repository and project website are public, and we are actively inviti
 - **PFM5 full-archive replay-binding candidate (CP-0388):** [Genesis checkpoint and replay binding](docs/CP_0388_PFM5_FULL_ARCHIVE_REPLAY_BINDING_CANDIDATE_2026-10-23.md) ? recomputes every PMT4 envelope digest and checks the branch set and selected canonical tip against a replayed archive; rejects pruned non-Genesis checkpoints. Not wired into durable-store commit/startup or external anti-rollback.
 - **PFM5 externally anchored checkpoint-restore candidate (CP-0389):** [Restore checks and trust limitations](docs/CP_0389_PFM5_CHECKPOINT_BASELINE_RESTORE_CANDIDATE_2026-10-23.md) ? restores only after an exact external manifest commitment and monotonic floors match; rejects manifests that still need post-checkpoint archive replay. Not yet wired into the live PFM4 store/runtime.
 - **Publication checkpoint:** [CP-0344](docs/CP_0344_PUBLIC_DOCUMENTATION_REFRESH_2026-10-20.md)
-- **Historical allocation proposal (superseded by CP-0437):** [Tokenomics policy v0.4](docs/FOUNDER_SPONSOR_CONTRIBUTOR_ALLOCATION_POLICY_V04_2026-10-24.md)
 - **Current curated source baseline:** [v0.1.1-source](https://github.com/hamidnikkhah660-arch/ai-native-l1/releases/tag/v0.1.1-source)
 - **Founder profile and collaboration contact:** [Founder / AI research profile](docs/FOUNDER_PROFILE_AND_COLLABORATION.md) - email: [hamidnikkhah660@gmail.com](mailto:hamidnikkhah660@gmail.com?subject=QuantumZXB%20collaboration)
 - **Fixed-scope paid engineering offer (G1):** [Rust/protocol reproducibility and AI/ML sprint, deliverables, acceptance criteria, and payment terms](docs/ENGINEERING_SERVICE_OFFER_V01.md)
@@ -53,8 +49,6 @@ The source repository and project website are public, and we are actively inviti
 - **PMT4/PFM4 expected-target binding regression:** [PoW meeting a peer-forged easier target is rejected without durable mutation](docs/CP_0376_GATE2_PFM4_EXPECTED_TARGET_ATOMICITY_2026-10-22.md)
 - **PMT4/PFM4 archive-replay target regression:** [Recovery rejects a block that only meets a peer-forged easier target](docs/CP_0377_GATE2_PFM4_ARCHIVE_REPLAY_TARGET_BINDING_2026-10-22.md)
 - **Branch-derived retarget observation (Gate 2):** [Timestamp-window derivation, override rejection, and atomic replay validation](docs/CP_0378_GATE2_BRANCH_DERIVED_RETARGET_2026-10-22.md)
-- **Mining, halving and performance evidence:** [Candidate parameters and benchmark methodology](docs/MINING_HALVING_PERFORMANCE_AND_SCALING_V01.md)
-- **Reproducible halving charts and data:** [Candidate curve generator](simulations/candidate_halving_curve.py) - [Per-era CSV](simulations/candidate_halving_curve.csv); candidate-only, not live supply.
 - **Liquidity, market-data and public launch readiness:** [Platform prerequisites, cash-flow options and launch blockers](docs/LIQUIDITY_MARKET_DATA_AND_PUBLIC_LAUNCH_READINESS_V01.md)
 - **Owner's zero-budget launch and liquidity directive:** [Persistent launch gate and fresh-session handoff](docs/OWNER_DIRECTIVE_ZERO_BUDGET_LAUNCH_AND_LIQUIDITY_GATE_V01_2026-10-21.md) - [live execution issue #12](https://github.com/hamidnikkhah660-arch/ai-native-l1/issues/12)
 - **Sponsorship and contributor discussion:** [Public issue #1](https://github.com/hamidnikkhah660-arch/ai-native-l1/issues/1)
@@ -86,33 +80,32 @@ An isolated EVM lab pins revm and explores call/create, storage, gas, rollback a
 
 The codebase covers bounded wire parsing and ingress/worker queues, authenticated peer-session research, state-commitment candidates, fork/reorg history replay, archive paging, snapshot/store recovery models and process-crash tests. The next qualification stage adds an independently administered monotonic trust provider and tests across independently operated hosts and storage-failure conditions.
 
-## Current native QZXB policy (CP-0651 / CP-0651-A, 2026-11-27)
+## Current native QZXB economic policy — CP-0651-A (2026-11-28)
 
-The active **candidate** monetary policy is a 7,000,000,000 QZXB maximum gross accounting ceiling: **1,000,000,000 QZXB** for the owner's Genesis allocation and six additional 1,000,000,000-QZXB accounting labels. Those six labels are explicitly non-circulating ceilings, not Genesis balances, not issued or transferable tokens, and not permission to mint. The block subsidy is zero; candidate producers receive canonical transaction fees only. CP-0651-A v1.0 was merged to `main` on 2026-11-27. It sets the founder release candidate at 10% (100M) only at authorized Mainnet launch and the remaining 90% (900M) linearly over 24 months from launch, with no extra cliff; activation still requires implementation, tests and authorization. See the [full release policy](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md).
+The sole owner-confirmed economic policy is **CP-0651-A**, under the CP-0651 parent ceiling: **7,000,000,000 QZXB gross accounting ceiling**, consisting of the 1B owner Genesis allocation and six 1B accounting labels. Block subsidy is zero; producers receive canonical transaction fees only. No alternative supply, mining-emission or allocation model is presented as current.
 
-This policy remains a **candidate** and is not activated on a value-bearing Mainnet. The Q6GA v2 authorization is limited to zero-value Public Testnet and is not Mainnet authorization. PR #198's attached candidate package still has an empty bootstrap list and lacks qualified public peer discovery, authenticated inbound identity and an approved public Seed endpoint; Public Testnet is not launched and Mainnet is not authorized. No native QZXB balance is represented as live, spendable or transferable.
+| Allocation | Accounting ceiling | Release basis |
+|---|---:|---|
+| Owner Genesis allocation | 1,000,000,000 QZXB | 100M may be transferable only at authorized Mainnet launch; remaining 900M follows the 24-month linear owner lock-floor schedule, after implementation and authorization |
+| Community and public distribution | 1,000,000,000 QZXB | Published eligibility, snapshot/claim window, anti-Sybil controls, award caps and separate reporting |
+| Exchange, market and liquidity integration | 1,000,000,000 QZXB | Verified counterparty, written technical deliverables, accepted milestones; never a listing purchase or guaranteed liquidity |
+| Marketing and growth | 1,000,000,000 QZXB | Defined campaigns, measurable deliverables, disclosure of paid promotion and staged acceptance |
+| Developers, security and infrastructure | 1,000,000,000 QZXB | Written work packages, reviewable code/tests/audits/infrastructure, acceptance and milestone-based awards |
+| Financial and strategic supporters | 1,000,000,000 QZXB | Verified support actually received or enforceable milestone, documented valuation, recipient and compliance checks |
+| Separate protocol burn reserve | 1,000,000,000 QZXB | Only issued tokens can be burned through an authorized irreversible canonical path; cancelling an unissued ceiling is not a burn |
+| **Total** | **7,000,000,000 QZXB** | **No category may borrow from another or increase the gross ceiling** |
 
-- **Active monetary policy:** [CP-0651 — 7B candidate accounting ceiling, 1B owner Genesis allocation, six non-circulating labels and fee-only producer compensation](economics.html).
-- **Public Testnet release gate:** [Current readiness, ten release safeguards and remaining blockers](status.html).
-- **External operator participation:** [Operator onboarding issue #72](https://github.com/hamidnikkhah660-arch/ai-native-l1/issues/72).
-<details>
-<summary>Historical token-allocation proposals and CP-0437 10B owner-only target — superseded by active CP-0651</summary>
+The five operational purpose categories are community distribution, exchange/market integration, marketing/growth, developers/security/infrastructure, and financial/strategic supporters. The owner Genesis allocation and the separate burn reserve are not among those five categories.
 
-## Historical native coin design and tokenomics (owner-directed policy v0.4)
+An accounting ceiling is not an issued token, wallet balance, spendable balance, award, funded treasury, liquidity or mint authority. Every release requires a versioned policy fingerprint, category and remaining-cap check, exact amount and destination, agreement/milestone evidence, authorized signatures, monotonic replay protection, applicable legal/tax/AML review and canonical transaction confirmation. The issuance-versus-pre-issued-treasury transfer model remains a technical decision and neither release path is active until specified, authorized, implemented and tested.
 
-The planned maximum native QZXB supply is **10,000,000,000 coins**: **30% mining/network-security rewards (3B); 10% community airdrop (1B); 10% exchange, market-integration and liquidity partnerships (1B); 10% major marketing partners (1B); 10% developers/security contributors (1B); 10% financial/strategic supporters (1B); 10% protocol burn reserve (1B); and 10% owner allocation (1B)**. The eight buckets total exactly 100%.
+The owner's 100M/900M schedule is distinct from the 1B exchange/market allocation. A local test fixture is not a live Mainnet balance or proof of transferability. No QZXB Mainnet, public circulating balance, market price, exchange listing or liquidity pool is claimed.
 
-These are planned allocations, not active Genesis issuance, circulating supply, cash raised, signed awards, a completed airdrop or an actual burn. Exchange listing is not guaranteed; the exchange reserve is conditional on documented services/milestones, not a promise to buy a listing. Sponsor, marketing and contributor awards must be documented. The burn reserve is not burned until a verifiable burn occurs and carries no price-support promise. The owner allocation is explicitly 1B / 10%; control does not authorize hidden issuance or bypassing published consensus rules.
+- **Complete English mechanics:** [CP-0651-A allocation and release dossier v1.1](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md).
+- **نسخهٔ فارسی سازوکار تخصیص:** [سیاست تخصیص و آزادسازی QZXB](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27_FA.md).
+- **Public economic overview:** [economics.html](economics.html).
 
-- **Historical allocation proposal, superseded by CP-0437:** [Tokenomics and Distribution Policy v0.4](docs/FOUNDER_SPONSOR_CONTRIBUTOR_ALLOCATION_POLICY_V04_2026-10-24.md)
-- **Historical white paper:** [QuantumZXB Native Coin White Paper v0.3](docs/QUANTUMZXB_NATIVE_COIN_WHITEPAPER_V03.md) (read alongside the later CP-0437 and CP-0465 release decisions)
-- **Current engineering roadmap:** [QuantumZXB Engineering & Ecosystem Roadmap v0.3](docs/QUANTUMZXB_MASTER_ROADMAP_V03.md)
-- **Production gate status:** Gate 2 and Gate 8 remain open; native QZXB mainnet and a liquid native-coin market are not launched.
-
-Both the former 4B founder / 3B mining / 3B public-goods proposal, the v0.4 percentage-bucket proposal, and the later CP-0437 10B owner-only target are historical. CP-0651 is the active candidate policy: a 7B gross accounting ceiling, a 1B owner Genesis allocation, six non-circulating accounting ceilings and zero block subsidy. The separate QX ERC-20 deployment on Ethereum Sepolia is a test asset, not the native QZXB coin or a production market.
-
-
-</details>
+This policy is not an activated value-bearing Mainnet Genesis. The separate Q6GA v2 authorization remains zero-value Public Testnet only; release gates and independent verification remain mandatory.
 
 ## Experimental branch test inventory and recorded validation (2026-10-29)
 
@@ -142,7 +135,6 @@ The founder profile summarises the founder's completed **M.Sc. in Computer Engin
 
 ## Historical mining/emission candidate (superseded for the current Genesis direction)
 
-Older research records modelled a 3B mining/security envelope with a candidate 30-second target, 2,016-block difficulty window, Argon2id parameters and a halving/subsidy schedule. Those numbers remain in dated historical simulation reports only. They are not the current supply policy after CP-0651 and must not be promoted as a live emission plan.
 
 The active CP-0651 candidate policy has a 7,000,000,000 QZXB gross accounting ceiling with a 1,000,000,000 QZXB owner Genesis allocation and six non-circulating 1B accounting labels. The six labels do not authorize minting or represent issued balances. Block subsidy is zero and producer compensation is canonical transaction fees only. Canonical Genesis, issuance invariants, public peer operation, independent review and release authorization remain gates; no live supply, production mining payout or native TPS benchmark is claimed. See the [active candidate economics](economics.html), [current public release status](status.html) and [CP-0465 Mainnet release decision](docs/CP-0465_QRUN_MAINNET_PUBLIC_TRADING_NO_GO_2026-10-29.md).
 

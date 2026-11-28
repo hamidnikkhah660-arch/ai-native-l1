@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Read QRun CP-0651: a 7 billion QZXB accounting ceiling, 1 billion owner Genesis allocation, six non-circulating accounting labels, zero subsidy and fee-only producer compensation. Candidate only; not Mainnet.">
+<meta name="description" content="Read the owner-confirmed CP-0651-A economic policy: a 7 billion QZXB ceiling, 1 billion owner Genesis allocation, five operational 1 billion categories, a separate burn reserve, zero subsidy and fee-only producer compensation. Not Mainnet.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://hamidnikkhah660-arch.github.io/ai-native-l1/economics.html">
 <meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="QRun Blockchain">
-<meta property="og:title" content="QZXB Supply Policy | CP-0651 7 Billion Candidate Ceiling">
-<meta property="og:description" content="CP-0651 candidate economics: 7B QZXB ceiling, 1B owner Genesis allocation, six non-circulating accounting labels, zero block subsidy and fee-only producer compensation. Not Mainnet.">
+<meta property="og:title" content="QZXB Economic Policy | CP-0651-A 7 Billion Allocation and Release Mechanics">
+<meta property="og:description" content="CP-0651-A allocation and release mechanics: 7B QZXB ceiling, 1B owner Genesis allocation, six non-circulating accounting labels, zero block subsidy and fee-only producer compensation. Not Mainnet.">
 <meta property="og:url" content="https://hamidnikkhah660-arch.github.io/ai-native-l1/economics.html">
 <meta property="og:image" content="https://hamidnikkhah660-arch.github.io/ai-native-l1/assets/qrun-social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="QZXB Supply Policy | CP-0651 7 Billion Candidate Ceiling">
-<meta name="twitter:description" content="CP-0651 candidate economics: 7B QZXB ceiling, 1B owner Genesis allocation, six non-circulating accounting labels, zero block subsidy and fee-only producer compensation. Not Mainnet.">
+<meta name="twitter:title" content="QZXB Economic Policy | CP-0651-A 7 Billion Allocation and Release Mechanics">
+<meta name="twitter:description" content="CP-0651-A allocation and release mechanics: 7B QZXB ceiling, 1B owner Genesis allocation, six non-circulating accounting labels, zero block subsidy and fee-only producer compensation. Not Mainnet.">
 <meta name="twitter:image" content="https://hamidnikkhah660-arch.github.io/ai-native-l1/assets/qrun-social-card.png">
-<title>QZXB Supply Policy | CP-0651 7 Billion Candidate Ceiling</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"QZXB Supply Policy | CP-0651 7 Billion Candidate Ceiling","url":"https://hamidnikkhah660-arch.github.io/ai-native-l1/economics.html","description":"CP-0651 candidate economics: 7B QZXB ceiling, 1B owner Genesis allocation, six non-circulating accounting labels, zero subsidy and fee-only producer compensation. Not Mainnet.","isPartOf":{"@type":"WebSite","name":"QRun Blockchain","url":"https://hamidnikkhah660-arch.github.io/ai-native-l1/"},"about":{"@type":"SoftwareSourceCode","name":"QRun Blockchain","codeRepository":"https://github.com/hamidnikkhah660-arch/ai-native-l1","programmingLanguage":"Rust","license":"https://www.apache.org/licenses/LICENSE-2.0","keywords":["QZXB supply","CP-0651","7 billion accounting ceiling","1 billion owner Genesis allocation","six non-circulating accounting labels","zero block subsidy","fee-only producer compensation"],"description":"Experimental open-source Layer-1 protocol research; not a production Mainnet."}}</script>
+<title>QZXB Economic Policy | CP-0651-A 7 Billion Allocation and Release Mechanics</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"QZXB Economic Policy | CP-0651-A 7 Billion Allocation and Release Mechanics","url":"https://hamidnikkhah660-arch.github.io/ai-native-l1/economics.html","description":"CP-0651-A allocation and release mechanics: 7B QZXB ceiling, 1B owner Genesis allocation, six non-circulating accounting labels, zero subsidy and fee-only producer compensation. Not Mainnet.","isPartOf":{"@type":"WebSite","name":"QRun Blockchain","url":"https://hamidnikkhah660-arch.github.io/ai-native-l1/"},"about":{"@type":"SoftwareSourceCode","name":"QRun Blockchain","codeRepository":"https://github.com/hamidnikkhah660-arch/ai-native-l1","programmingLanguage":"Rust","license":"https://www.apache.org/licenses/LICENSE-2.0","keywords":["QZXB supply","CP-0651","7 billion accounting ceiling","1 billion owner Genesis allocation","six non-circulating accounting labels","zero block subsidy","fee-only producer compensation"],"description":"Experimental open-source Layer-1 protocol research; not a production Mainnet."}}</script>
 <style>
 :root{color-scheme:dark;--bg:#09111f;--panel:#101d30;--text:#edf4ff;--muted:#b4c2d6;--line:#2a3b54;--accent:#8be0ff;--accent2:#b4a2ff;--good:#a7f3d0}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;background:radial-gradient(ellipse at 50% -10%,#1e3656 0,transparent 52%),var(--bg);color:var(--text)}
@@ -31,10 +31,10 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wr
 <header><div class="wrap nav"><a class="brand" href="index.html">QRun Blockchain · QZXB</a><nav aria-label="Guide navigation"><a href="index.html">Home</a><a href="technology.html">Technology</a><a href="cryptography.html">Cryptography</a><a href="economics.html">Supply</a><a href="status.html">Status</a><a href="contribute.html">Contribute</a><a href="https://github.com/hamidnikkhah660-arch/ai-native-l1">Source</a></nav></div></header>
 <main class="wrap">
 <div class="eyebrow">Open-source project guide · Experimental public-alpha</div>
-<h1>QZXB Supply Policy: CP-0651 Candidate Economics</h1>
-<p class="lead">The active candidate policy records a 7,000,000,000 QZXB maximum accounting ceiling: 1,000,000,000 QZXB as the owner Genesis allocation and six additional 1B non-circulating accounting labels. The labels are not Genesis balances, circulating supply, transfer balances or automatic mint authority. Block subsidy is zero; block producers are compensated only by canonical transaction fees. This is a candidate policy, not an activated production Genesis or live market asset.</p>
-<h2>Active candidate policy (CP-0651)</h2>
-<table><thead><tr><th>Parameter</th><th>CP-0651 candidate</th><th>Release status</th></tr></thead><tbody>
+<h1>QZXB Economic Policy: CP-0651-A Allocation and Release Mechanics</h1>
+<p class="lead">The owner-confirmed CP-0651-A policy records a 7,000,000,000 QZXB maximum accounting ceiling: 1,000,000,000 QZXB as the owner Genesis allocation and six additional 1B non-circulating accounting labels. The labels are not Genesis balances, circulating supply, transfer balances or automatic mint authority. Block subsidy is zero; block producers are compensated only by canonical transaction fees. The economic policy is owner-confirmed; its production Genesis and release implementation are not activated, and no live market asset is claimed.</p>
+<h2>Active economic policy (CP-0651-A)</h2>
+<table><thead><tr><th>Parameter</th><th>CP-0651-A policy</th><th>Release status</th></tr></thead><tbody>
 <tr><td>Maximum accounting ceiling</td><td>7,000,000,000 QZXB</td><td>Implemented candidate; not issued on an authorized Mainnet.</td></tr>
 <tr><td>Owner Genesis allocation</td><td>1,000,000,000 QZXB (one account)</td><td>Public account identity is bound in the candidate manifest; final Genesis snapshot and owner signature are absent.</td></tr>
 <tr><td>Accounting labels</td><td>Six labels × 1,000,000,000 QZXB = 6,000,000,000 QZXB</td><td>Non-circulating accounting ceilings only; not spendable balances or mint authority.</td></tr>
@@ -42,16 +42,14 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wr
 <tr><td>Block subsidy</td><td>Zero</td><td>Producer compensation is canonical transaction fees only in the candidate profile.</td></tr>
 <tr><td>Market / circulating balance</td><td>Not live</td><td>No authorized value-bearing Mainnet, verified public circulating balance, native price or QZXB/USDT pool is claimed.</td></tr>
 </tbody></table>
-<h2>What CP-0651 supersedes</h2>
-<p>CP-0651 supersedes the older CP-0437 proposal of 10B QZXB allocated entirely to one owner account and the historical CP-0604 mining-allocation model. Earlier 10B/3B-mining and halving simulations remain historical evidence; they are not the active monetary policy and must not be presented as current issuance rules.</p>
+<h2>One authoritative economic policy</h2><p>CP-0651-A is the sole active QZXB economic policy presented on this page: a 7,000,000,000 QZXB gross accounting ceiling, 1,000,000,000 QZXB owner Genesis allocation, six 1B accounting ceilings, zero block subsidy and fee-only producer compensation. No other supply or mining-emission model is presented as current.</p>
 <h2>Why candidate allocation is not spendable supply</h2>
 <p>A public account identifier in a candidate record is not itself an issued balance. The final Genesis and network package must be frozen, verified and signed through the authorized release process before value-bearing issuance can be claimed. Production authorization remains false.</p>
 <p><strong>Authorization distinction:</strong> the separate Q6GA v2 owner authorization for a zero-value Public Testnet has been signed and locally verified. It does not sign or finalize a value-bearing Mainnet Genesis, does not activate the CP-0651 balances, and does not authorize real-value transfers or market activity.</p>
 <p>No public QZXB market price, public native QZXB/USDT pool, exchange listing or liquid reserve is claimed. USDT cannot be created on QRun merely by copying the ticker. A real market requires actual counterparties, genuine quote assets, verifiable reserves and a supported settlement route.</p>
 <h2>Allocation purposes and release controls — CP-0651-A</h2>
-<p>CP-0651-A assigns formal purposes to the six additional 1B accounting labels. The categories are Founder/Owner Genesis; Developers and Network Security; Community and Public Distribution; Exchange and Platform Integration; Marketing and Growth Partners; Financial and Strategic Supporters; and Protocol Burn Reserve. Each remains a non-circulating ceiling—not an issued or transferable balance.</p>
+<p>CP-0651-A assigns six non-owner 1B accounting labels: five operational purpose categories—Community and Public Distribution; Exchange, Market and Liquidity Integration; Marketing and Growth; Developers, Security and Infrastructure; and Financial and Strategic Supporters—plus a separate Protocol Burn Reserve. The 1B Owner Genesis allocation is separate and follows its own 100M/900M release schedule below. The five operational categories and burn reserve remain non-circulating accounting ceilings until each release is separately authorized and canonically executed.</p>
 <table><thead><tr><th>Allocation label</th><th>Purpose</th><th>Release condition</th></tr></thead><tbody>
-<tr><td>Founder / Owner Genesis — 1B</td><td>Founder allocation and documented QRun development support</td><td>10% (100M) may become transferable at authorized Mainnet launch; remaining 90% (900M) releases linearly over 24 months, with no additional cliff. Requires implemented, tested and authorized release controls. Material recipient schedules and any more favorable terms must be disclosed with rationale.</td></tr>
 <tr><td>Developers and Network Security — 1B</td><td>Accepted protocol engineering, testing, security, audits and tooling</td><td>Written scope, acceptance criteria, reviewed deliverable and recorded award.</td></tr>
 <tr><td>Community and Public Distribution — 1B</td><td>Eligible user/community onboarding</td><td>Published eligibility, anti-Sybil rules, claim window, award limits and unclaimed-token treatment.</td></tr>
 <tr><td>Exchange and Platform Integration — 1B</td><td>Verified wallet, exchange, explorer, RPC and infrastructure integration</td><td>Written agreement and completed technical/service milestones; not payment-for-listing or listing guarantee.</td></tr>
@@ -59,8 +57,65 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wr
 <tr><td>Financial and Strategic Supporters — 1B</td><td>Conditional funding, infrastructure or strategic services</td><td>Signed terms, verified support, clear valuation and legal/compliance review; no supporter is implied secured.</td></tr>
 <tr><td>Protocol Burn Reserve — 1B</td><td>Future authorized and verifiable burn activity</td><td>Only actually issued tokens can be burned. Cancelling an unissued ceiling is a cap reduction, not a burn.</td></tr>
 </tbody></table>
-<p class="note"><strong>Accounting discipline:</strong> allocated, approved, earned/vested, issued, released/transferred, circulating, burned and cancelled ceiling are separate quantities. No label authorizes minting, hidden issuance, consensus bypass or a supply-cap change. Unused allocations remain locked unless a versioned amendment explicitly changes their treatment.</p>
-<p>See the complete <a href="https://github.com/hamidnikkhah660-arch/ai-native-l1/blob/docs/cp-0651-allocation-policy/docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md">CP-0651-A Allocation and Release Policy v1.0</a> for general controls, vesting, milestone evidence, public accounting vocabulary, activation checklist and supersession rules.</p>
+<h3>Release and allocation rules for the five purpose categories</h3>
+<p>Each of the five 1B operational purpose ceilings is conditional. The separate 1B burn reserve is governed by the burn-specific controls below. A ceiling is not a wallet balance, issuance, an award, or a right to spend. No release occurs until the recipient, amount, evidence, authorization and canonical execution are verified.</p>
+<h3>1. Community and public distribution — 1B QZXB</h3>
+<ul>
+<li>Publish eligibility rules, snapshot date, claim window and appeal process before each campaign.</li>
+<li>Use verifiable participation and anti-Sybil controls; detect multi-accounting, bots, collusion and recipient concentration.</li>
+<li>Set per-person/account and per-period caps. Report claimed, distributed, rejected, expired and unclaimed amounts separately.</li>
+<li>Disclose any lock or vesting before registration. An airdrop is not cash, a buyer, USDT reserve or guaranteed liquidity.</li>
+</ul>
+<h3>2. Exchange, market and liquidity integration — 1B QZXB</h3>
+<ul>
+<li>Verify the actual platform and the recipient's authority to represent it.</li>
+<li>Use a written agreement specifying delivered services, such as network support, node, RPC, Explorer, Wallet, custody, API, deposit/withdrawal or monitoring.</li>
+<li>Define acceptance criteria and milestones in advance; release in stages only after each milestone is independently accepted.</li>
+<li>This is not a payment to buy a listing or a listing guarantee. Wash trading, fake volume, artificial transactions and price manipulation are prohibited.</li>
+<li>Any liquidity claim requires proof of real quote assets, reserves, venue, custody/settlement, depth, slippage and withdrawal capability.</li>
+</ul>
+<h3>3. Marketing and growth partners — 1B QZXB</h3>
+<ul>
+<li>Each campaign must define objective, audience, geography, budget, token amount, duration and measurable deliverables.</li>
+<li>Outputs may include education, content, events or genuine user acquisition; metrics and data sources are set in advance.</li>
+<li>Paid promotion and affiliate relationships must be clearly disclosed.</li>
+<li>Later tranches release only after prior deliverables are accepted. Profit promises, guaranteed prices, fake users/volume and artificial trading are prohibited.</li>
+</ul>
+<h3>4. Developers, security and infrastructure — 1B QZXB</h3>
+<ul>
+<li>Each work package identifies scope, acceptance criteria, due date, reward ceiling and recipient.</li>
+<li>Code, tests, audits, vulnerability reports, tools or infrastructure must be delivered and reviewable.</li>
+<li>A designated technical reviewer must accept the deliverable; sensitive work requires a second independent review.</li>
+<li>Payments are staged against accepted output. Paying an auditor does not replace or purchase an independent security opinion.</li>
+</ul>
+<h3>5. Financial and strategic supporters — 1B QZXB</h3>
+<ul>
+<li>Written terms specify whether support is cash, services, infrastructure, equipment or another resource.</li>
+<li>Actual receipt or performance must be evidenced; a promise is not received support.</li>
+<li>Non-cash contributions require a documented, reviewable valuation method.</li>
+<li>Identify the beneficiary, destination account, related parties and conflicts of interest. Apply legal, tax and compliance review as required.</li>
+<li>This allocation does not itself create company equity, debt, redemption, profit share or investment return.</li>
+</ul>
+<h3>6. Protocol burn reserve — 1B QZXB</h3>
+<ul>
+<li>The burn reserve is separate from operating budget, collateral, liquidity, rewards and marketing.</li>
+<li>Only already-issued tokens can be burned. An unissued accounting ceiling cannot be burned.</li>
+<li>A burn must be canonical, irreversible and independently verifiable by amount, block height, transaction identifier and supply reduction.</li>
+<li>Canceling an unissued ceiling is a cap reduction, not a burn; burn is not a promise of price appreciation or a price floor.</li>
+</ul>
+<h3>Mandatory record for every release</h3>
+<p>Each release requires a versioned, verifiable record containing a unique identifier and policy fingerprint; category and original/used/remaining ceilings; exact amount in integer atoms and recipient account; agreement, campaign or milestone identifier; reason and evidence digest; authorized signer identities; monotonic nonce/sequence, expiry and predecessor binding; any lock/vesting/reversal terms; applicable legal/tax/AML checks; and, after execution, canonical transaction ID, block height and confirmation.</p>
+<p>All nodes must deterministically validate the authorization. Duplicate IDs, invalid signatures, wrong category or recipient, zero/over-limit amounts, overflow, replay and snapshot substitution must fail closed. Whether releases come from a previously issued treasury balance or staged issuance from an unissued ceiling remains a consensus-level design decision; neither path is active until specified, authorized, implemented and tested.</p>
+<h3>Owner Genesis release schedule — 1B QZXB</h3>
+<ul>
+<li>At an authorized Mainnet Genesis, 100,000,000 QZXB (10%) may be transferable.</li>
+<li>The remaining 900,000,000 QZXB (90%) is protected by a minimum-balance floor that decreases linearly over 24 calendar months, with no additional cliff.</li>
+<li>The floor is enforced against every canonical operation and snapshot/recovery state; it is not an automatic transfer or mint.</li>
+<li>This owner allocation is separate from the 1B exchange/market integration ceiling.</li>
+</ul>
+<h3>Accounting states are distinct</h3>
+<p>Allocated ceiling, approved release, issued, earned/vested, released/transferred, locked, spendable, circulating, burned and cancelled ceiling are separate accounting states. Report them separately; never infer spendability or issuance from an allocation label.</p>
+<p>Read the complete policy in <a href="docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md">English</a> or <a href="docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27_FA.md">Persian</a>. These documents describe CP-0651-A only.</p>
 <h2>Funding and sponsorship are separate</h2>
 <p>QZXB allocations are not cash, a signed sponsorship agreement or a guaranteed reward. Current practical funding options are voluntary open-source donations (if the external campaign remains active), grant applications, in-kind support, and written milestone-based engineering contracts. A funding proposal should state deliverables, budget and currency, milestones, timetable, acceptance criteria and payment terms. No sponsor or revenue is claimed as secured.</p>
 <p>The active monetary-policy summary and its release limitations are maintained on this page and the <a href="status.html">public status page</a>. Detailed candidate manifests and internal signing records are not reproduced in this public economics overview.</p>

@@ -1,175 +1,143 @@
-# CP-0651 Allocation and Release Policy — QZXB v1.0
+# QZXB Allocation and Release Mechanics
+Dossier version: 1.1 — owner-confirmed allocation mechanics, 2026-11-28
 
-**Policy ID:** CP-0651-A  
-**Date:** 2026-11-27  
-**Status:** Owner-authorized policy draft for candidate economics; not a production Genesis, issuance transaction, vesting contract, legal opinion, or authorization to transfer value.  
-**Parent policy:** CP-0651 — 7,000,000,000 QZXB maximum accounting ceiling.
+## 1. Economic baseline
 
-## 1. Purpose and scope
+This dossier uses CP-0651 together with the CP-0651-A allocation/release policy:
 
-This appendix assigns explicit purposes and conditional release rules to the six 1,000,000,000 QZXB accounting labels under CP-0651. It preserves the 7B gross accounting ceiling, the 1B owner Genesis allocation, zero block subsidy, and canonical-transaction-fee-only producer compensation.
+| Category | Accounting ceiling |
+|---|---:|
+| Owner Genesis allocation | 1,000,000,000 QZXB |
+| Community and public distribution | 1,000,000,000 QZXB |
+| Exchange, market and liquidity integration | 1,000,000,000 QZXB |
+| Marketing and growth | 1,000,000,000 QZXB |
+| Developers, security and infrastructure | 1,000,000,000 QZXB |
+| Financial and strategic supporters | 1,000,000,000 QZXB |
+| Separate protocol burn reserve | 1,000,000,000 QZXB |
+| **Gross accounting ceiling** | **7,000,000,000 QZXB** |
 
-This policy does not create tokens, balances, entitlements, cash, liquidity, sponsor commitments, listing commitments, or mint authority. All allocations remain non-circulating accounting ceilings until the canonical monetary profile, Genesis, release controls, and authorization are finalized and independently checked.
+This dossier defines the sole owner-confirmed CP-0651-A allocation policy: 1B owner Genesis plus six 1B accounting labels. Block subsidy is zero; producers receive canonical transaction fees only.
 
-## 2. Allocation schedule
+An accounting ceiling is not an issued token, wallet balance, spendable balance, funded treasury account or automatic mint authority. Until a canonical release operation and valid Mainnet authorization exist, the six non-owner labels remain non-circulating and non-spendable.
 
-| ID | Allocation | Ceiling | Share of 7B | Intended purpose |
-|---|---|---:|---:|---|
-| A | Founder / Owner Genesis Allocation | 1,000,000,000 | 14.2857% | Long-term founder allocation and transparently documented project-development support |
-| B | Developers and Network Security | 1,000,000,000 | 14.2857% | Accepted protocol engineering, testing, security review, audits, tooling and infrastructure contributions |
-| C | Community and Public Distribution | 1,000,000,000 | 14.2857% | Eligibility-based community participation, user onboarding and ecosystem distribution |
-| D | Exchange and Platform Integration | 1,000,000,000 | 14.2857% | Verified wallet, exchange, explorer, RPC, custody, infrastructure and ecosystem integrations |
-| E | Marketing and Growth Partners | 1,000,000,000 | 14.2857% | Measurable public education, brand campaigns, user growth and disclosed promotional services |
-| F | Financial and Strategic Supporters | 1,000,000,000 | 14.2857% | Conditional support involving verified funding, infrastructure, services or strategic resources |
-| G | Protocol Burn Reserve | 1,000,000,000 | 14.2857% | A separately tracked ceiling for future authorized, verifiable protocol burn activity |
-| **Total** | **7B gross accounting ceiling** | **7,000,000,000** | **100%** | Includes the owner allocation and six non-circulating labels |
+## 2. Mandatory release record
 
-Percentages are rounded to four decimal places; each bucket is exactly one-seventh of the accounting ceiling.
+Every release must have a versioned, independently verifiable authorization record containing at least:
 
-## 3. General release controls
+1. unique ID, policy version and economic-policy fingerprint;
+2. allocation category, original ceiling, consumed amount and remaining ceiling;
+3. exact amount in base atoms and destination account;
+4. agreement, program, campaign or milestone ID;
+5. release purpose and digest of supporting evidence;
+6. authorized signer identities and threshold;
+7. monotonic nonce/sequence, expiry and predecessor-state binding for replay/fork protection;
+8. vesting, lock, refund or cancellation terms, if applicable;
+9. activity-specific legal, tax, sanctions and AML/KYC checks;
+10. issuance/transfer status and, after execution, transaction ID, block height and canonical confirmation.
 
-Every award or release must pass all applicable controls:
+Every node must validate the same authorization deterministically. A value supplied by an API caller or local file is not sufficient. Caps must be enforced during block production, validation, import, replay, fork choice, snapshot and recovery. Duplicate IDs, invalid signatures, wrong category/destination, zero or excessive amounts, overflow, replay and snapshot tampering must fail closed.
 
-1. **No automatic issuance:** an accounting label is not an issued balance, transferable balance, or mint permission.
-2. **Documented authority:** the relevant release mechanism must be authorized by the final candidate/production policy and must not bypass consensus or supply invariants.
-3. **Purpose limitation:** tokens may be used only for the stated allocation purpose and approved agreement.
-4. **Evidence before release:** recipient identity, recipient account, amount, purpose, agreement, milestone evidence, approval and transaction reference must be recorded.
-5. **Staged and comparable release:** use milestone-based or time-based release; avoid one-time unrestricted releases. No recipient receives transferable tokens merely by designation. Before awards are approved, publish the applicable earning conditions, release schedule, lock-up (if any), and reason for any material difference between recipient groups. Material insider or strategic awards must not receive more favorable liquidity terms than the founder schedule without a documented, publicly disclosed rationale.
-6. **Disclosure:** report allocated, approved, earned, released, returned/cancelled and actually burned amounts separately.
-7. **No investment claims:** no allocation implies price appreciation, minimum price, profit, redemption, revenue share or investment return.
-8. **Legal and tax review:** any public distribution, sale, compensation, sponsor arrangement or exchange-related payment requires jurisdiction-specific legal, tax and compliance review before execution.
-9. **Unused amounts:** remain locked/non-circulating. They do not automatically migrate to another bucket.
-10. **Change control:** changes require a versioned amendment, arithmetic validation, public documentation update and release review before activation.
+**Unresolved technical decision:** for each category, the protocol must explicitly choose whether tokens are transferred from an already-issued treasury balance or issued in stages from an unissued ceiling. These are materially different supply/security models. Neither is active until specified, separately authorized, consensus-implemented and tested.
 
-## 4. Allocation-specific release rules
+## 3. Category-specific rules
 
-### A. Founder / Owner Genesis Allocation — 1B
+### 3.1 Community and public distribution — 1B ceiling
 
-Purpose: founder ownership allocation and documented support for continued QRun development.
+- Publish eligibility, snapshot date, claim window and appeal process before each campaign.
+- Reward verifiable participation and apply Sybil, multi-account, bot, collusion and concentration controls.
+- Define per-person/account and campaign-wide caps.
+- Report claimed, distributed, rejected, expired and unclaimed amounts separately.
+- Disclose any lock or vesting before enrollment.
+- An airdrop distributes tokens; it does not create dollars, buyers, USDT reserves or guaranteed liquidity, and potential sell pressure must be assessed.
 
-Proposed release discipline: 10% (100,000,000 QZXB) may become transferable at the authorized Mainnet launch, subject to the final Genesis and release controls. The remaining 90% (900,000,000 QZXB) is released linearly over 24 months beginning at Mainnet launch, with no additional cliff. The schedule must be encoded, tested and authorized before activation. No founder allocation is transferable merely because it appears in an accounting record or candidate Genesis manifest.
+### 3.2 Exchange, market and liquidity integration — 1B ceiling
 
-Project-development use:
-- Project expenses must be recorded separately from personal expenses.
-- Where founder tokens are used to fund project expenses, disclose the amount, destination, purpose and supporting record.
-- Token value must not be represented as cash received; only realized proceeds or contracted funds count as project financing.
-- The founder is not subject to a longer mandatory time-based lock-up than other allocation recipients under this policy. Any voluntary extension or separate lock-up agreement must be disclosed.
-- Founder allocation does not grant hidden issuance, consensus override, privileged transaction validation or unilateral cap changes.
+- Verify the platform/counterparty and the authority of its representative.
+- A written agreement must define the deliverable: network support, node, RPC, Explorer, Wallet, custody, API, deposits/withdrawals, monitoring or other technical service.
+- Define acceptance criteria and milestones before work begins; release in tranches only after each milestone is delivered and accepted.
+- Disclose token compensation and service costs in the agreement and any required public disclosures.
+- This is not a guaranteed listing payment. Wash trading, fabricated volume, circular transfers and price manipulation are prohibited.
+- QZXB inventory alone is not liquidity. A market/pool claim requires evidence of the real quote asset, reserve amount, venue, custody/settlement, depth, slippage and withdrawal path.
 
-### B. Developers and Network Security — 1B
+### 3.3 Marketing and growth — 1B ceiling
 
-Eligible work includes accepted protocol code, testing, security engineering, cryptographic review, documentation, developer tooling and scoped infrastructure work.
+- Each campaign must define objective, audience, geography, budget, token amount, duration and deliverables.
+- Deliverables may include content, education, events or genuine user acquisition; metrics and data sources must be defined in advance.
+- Paid promotion and related-party relationships must be disclosed.
+- Release later tranches only after prior outputs are accepted.
+- Guaranteed-profit or price claims, fake users/volume and artificial trading incentives are prohibited.
 
-Release controls:
-- written scope and acceptance criteria before work starts;
-- reviewable deliverable and recorded acceptance;
-- award amount and recipient account recorded;
-- independent security review remains independent and cannot be replaced by token compensation;
-- use milestone awards; where time-based vesting is appropriate, specify it in the individual agreement before work begins.
+### 3.4 Developers, security and infrastructure — 1B ceiling
 
-### C. Community and Public Distribution — 1B
+- Each work package must define scope, acceptance criteria, due date, reward cap and recipient.
+- Code, tests, audit reports, vulnerability remediation, tools or infrastructure must be delivered and reviewable.
+- At least one designated technical reviewer must accept the deliverable; sensitive work requires a second independent review.
+- Use milestone-based payments; incomplete or rejected work does not earn the full amount.
+- Token compensation does not replace an auditor's independence.
 
-Purpose: genuine community onboarding and ecosystem participation, not price promotion.
+### 3.5 Financial and strategic supporters — 1B ceiling
 
-Before any distribution, publish:
-- eligibility and snapshot methodology;
-- anti-Sybil and duplicate-account controls;
-- maximum award per eligible participant;
-- claim opening/closing dates and claim procedure;
-- vesting/lockup, if any;
-- treatment of unclaimed or disqualified amounts.
+- The agreement must identify support type: cash, services, infrastructure, equipment or other resources.
+- Actual receipt of funds or completion of an enforceable milestone must be evidenced; a promise is not received support.
+- Non-cash support requires documented, reviewable valuation.
+- Identify the recipient, destination account, related parties and conflicts of interest.
+- Release in stages, proportionate to value and risk, subject to applicable legal/tax/compliance review.
+- This category does not itself create equity, debt, profit, redemption rights or investment returns.
 
-No participant is guaranteed a token value or return. Unclaimed amounts remain locked unless a versioned policy explicitly authorizes a different treatment.
+### 3.6 Separate protocol burn reserve — 1B ceiling
 
-### D. Exchange and Platform Integration — 1B
+- The burn reserve is not an operating budget, collateral, liquidity, reward or marketing source.
+- Only already-issued tokens can be burned; an unissued ceiling cannot be burned.
+- A burn must execute through an authorized, irreversible canonical path, with amount, height, transaction ID and supply reduction independently verifiable.
+- Cancelling an unissued ceiling is a cap reduction, not a burn.
+- A burn is not a promise of price appreciation or a price floor.
 
-Eligible counterparties may include exchanges, wallets, custody providers, explorers, RPC providers, infrastructure platforms and other ecosystem services.
+## 4. Accounting states that must remain distinct
 
-Awards require:
-- a verified counterparty and written agreement;
-- a defined technical or operational deliverable;
-- evidence of completed integration or service;
-- staged compensation tied to acceptance;
-- legal/compliance review where relevant.
+| State | Meaning |
+|---|---|
+| Allocated ceiling | Accounting cap assigned; not necessarily issued |
+| Approved | Authorization for a specific release exists; not necessarily executed |
+| Issued | Tokens entered the ledger under valid rules |
+| Vested / earned | Contractual or milestone entitlement has accrued |
+| Released / transferred | Canonical transfer to destination is recorded |
+| Locked | Existing balance is not currently spendable under a valid rule |
+| Spendable | Balance currently spendable at the canonical state |
+| Circulating | Issued and unlocked balance counted as circulating under a disclosed definition |
+| Burned | Issued tokens irreversibly destroyed canonically and verifiably |
+| Cancelled ceiling | Unissued ceiling reduced/cancelled; not a burn |
 
-This reserve is not a payment-for-listing promise, listing guarantee, or default listing fee. A platform independently decides whether to list or support QZXB. No artificial volume, wash trading, undisclosed market manipulation or guaranteed liquidity may be funded.
+No allocation may increase the 7B gross ceiling, borrow from another category, create hidden issuance or bypass consensus without separate authorization.
 
-### E. Marketing and Growth Partners — 1B
+## 5. Implementation status
 
-Eligible work includes educational content, disclosed campaigns, community growth, public relations, brand partnerships and measurable user acquisition.
+- CP-0651 supply candidate models the 7B ceiling, 1B owner Genesis, six 1B labels and zero subsidy.
+- CP-0792 contains a test-only tranche-planning model for the market reserve. Its tests are not an on-chain release authorization or operation. CP-0792 explicitly states that the model is cfg(test)-only and not wired to consensus/ledger.
+- CP-0812 locally tests the CP-0651-A owner-balance floor in candidate canonical execution; it does not create a signed production Genesis or authorize Mainnet.
+- The reviewed evidence does not establish a canonical release path for the five operational allocations or the burn reserve. This document specifies policy controls; it does not claim that these tokens are currently distributable.
 
-Every campaign must define scope, budget, deliverables, measurement method, schedule and disclosure requirements. Release follows accepted deliverables. Prohibit misleading price/return claims, undisclosed paid promotion and artificial trading-volume incentives.
+## 6. Owner allocation and the meaning of 100M
 
-### F. Financial and Strategic Supporters — 1B
+Under CP-0651-A, whose candidate enforcement is recorded in CP-0812, 100M of the owner's 1B allocation may be transferable at an authorized Mainnet launch; the remaining 900M is subject to a linear 24-month reduction of the locked floor. This 100M belongs to the owner's account and is **separate from the 1B exchange/market allocation**. A local test of this schedule does not mean the balance is currently issued or transferable.
 
-This is a prospective, conditional reserve. No supporter is secured merely by this policy.
+A 100M release from the exchange/market ceiling requires its own authorization, destination, agreement and milestone evidence, canonical release path and confirmed transaction. Merely recording a 1B accounting ceiling does not enable a 100M transfer to an exchange.
 
-A release requires:
-- a signed agreement;
-- verified support actually received or an independently enforceable, approved milestone obligation;
-- a clear valuation and description of cash, infrastructure or services;
-- recipient and account verification;
-- legal, tax and compliance review.
+## 7. Wallet and real-transfer status
 
-Token awards are not company equity, a debt instrument, a redemption right, revenue share or guaranteed investment return unless a separate lawful instrument explicitly provides otherwise and is independently reviewed.
+CP-0813 records a candidate canonical account response for total, locked and spendable balances and a read-only Wallet client. In its constructed test Genesis:
+- total = 1B QZXB;
+- locked at Genesis = 900M;
+- spendable = 100M.
 
-### G. Protocol Burn Reserve — 1B
+These are outputs of a local test fixture, not a verified balance in the owner's personal wallet on Mainnet. The same checkpoint states:
+- Wallet RPC is loopback-only and GET-only;
+- the API reports proof_type=global_state_root_only and no account inclusion proof;
+- Mainnet mode/authorization is not proven by the API response;
+- end-to-end transfer through inclusion, receipt, confirmations and finality on two independent hosts has not been demonstrated;
+- no signed production Genesis or actual release is created.
 
-This label is a reserve ceiling, not a statement that tokens have already been burned.
+Accordingly, as of this dossier version, the owner's actual Mainnet balance and ability to send 100M to an exchange are **not proven and must not be claimed**. Proof requires an authorized signed value-bearing Genesis and Q6GA authorization, exact match between the owner's wallet address and Genesis account, canonical reads from an authorized node, secure public RPC, an inclusion proof or independent verification method, transaction signing, authenticated ingress, block inclusion, receipt, confirmations and finality on two independent nodes. The exchange must separately confirm QFP6 network and deposit/withdrawal support.
 
-A burn may be reported only when:
-- the tokens were actually issued and are under an authorized, verifiable control path;
-- the burn method is defined in the canonical policy and is irreversible;
-- the transaction or protocol event is independently verifiable;
-- amount, date, reason and evidence are recorded.
+## 8. Policy change control
 
-Cancelling an unissued accounting ceiling is not the same as burning issued tokens. If an unissued reserve is cancelled, report it as a reduced accounting ceiling, not as a token burn. Burns are not a price-support mechanism and do not guarantee appreciation or a price floor.
-
-## 5. Public accounting vocabulary
-
-Use these terms consistently:
-
-- **Allocated:** assigned a policy ceiling; not necessarily issued.
-- **Approved:** authorized for a defined award or release.
-- **Earned / vested:** recipient has satisfied the applicable conditions.
-- **Issued:** created under the authorized canonical issuance path.
-- **Released / transferred:** actually moved or made spendable under the authorized rules.
-- **Circulating:** publicly available under a disclosed, reproducible methodology.
-- **Burned:** actually and irreversibly removed from issued supply with verifiable evidence.
-- **Cancelled ceiling:** an unissued allocation amount removed from the accounting plan; not a burn.
-
-Never combine these categories into one “released supply” figure.
-
-## 6. Network and monetary-policy constraints
-
-- Gross accounting ceiling remains 7,000,000,000 QZXB unless a versioned amendment is approved.
-- Owner Genesis allocation remains 1,000,000,000 QZXB.
-- The six additional labels remain non-circulating accounting ceilings until separately authorized.
-- Block subsidy remains zero under CP-0651.
-- Candidate producer compensation remains canonical transaction fees only.
-- No allocation authorizes minting, hidden issuance, consensus bypass, or supply-cap changes.
-- No value-bearing Mainnet, public native QZXB market, exchange listing, or circulating balance is asserted by this document.
-- Zero-value Public Testnet authorization, if separately issued, does not authorize Mainnet or real-value transfers.
-
-## 7. Review and activation checklist
-
-Before any allocation becomes executable:
-
-- [ ] Canonical monetary profile and Genesis are frozen and independently checked.
-- [ ] Supply arithmetic and invariants pass tests across block production, validation/import, replay, recovery and state restoration.
-- [ ] Recipient/account verification and release controls are implemented.
-- [ ] Vesting and milestone mechanisms are tested; no off-chain promise is described as on-chain enforcement.
-- [ ] Founder and other material recipient release schedules, lock-ups and any differences are publicly disclosed and independently reconciled against the circulating-supply schedule.
-- [ ] Public accounting/reporting format is published.
-- [ ] Applicable legal, tax, sanctions and compliance review is complete.
-- [ ] Independent protocol/security review addresses material findings.
-- [ ] Separate owner authorization explicitly approves the exact release scope.
-
-Until all applicable gates pass, this appendix is a candidate allocation policy only.
-
-## 8. Supersession and historical records
-
-This appendix clarifies the six 1B accounting labels under CP-0651. It does not reactivate the historical 10B v0.4 allocation model, the 3B mining/security emission proposal, the older 4B/3B/3B structure, or any superseded owner-only supply proposal. Historical documents remain available as historical records and must be clearly labelled as such.
-
----
-**Public status:** Candidate policy; no tokens issued or transferred by this document.
+Any change to ceilings, policy fingerprint, Genesis, owner lock, issuance/transfer model or signer authority must be versioned, explicitly approved, consensus-tested and independently reviewed. A policy clarification or local test is not an activated production implementation or Mainnet authorization. CP-0651 and CP-0651-A remain the basis of this dossier until a formally approved superseding version exists.
