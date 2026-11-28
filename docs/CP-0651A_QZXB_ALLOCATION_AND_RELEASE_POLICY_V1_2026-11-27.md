@@ -140,4 +140,4 @@ Accordingly, as of this dossier version, the owner's actual Mainnet balance and 
 
 ## 8. Policy change control
 
-Any change to ceilings, policy fingerprint, Genesis, owner lock, issuance/transfer model or signer authority must be versioned, explicitly approved, consensus-tested and independently reviewed. A policy draft or local test is not active policy or Mainnet authorization. CP-0651 and CP-0651-A remain the basis of this dossier until a formally approved superseding version exists.
+Any change to ceilings, policy fingerprint, Genesis, owner lock, issuance/transfer model or signer authority must be versioned, explicitly approved, consensus-tested and independently reviewed. A policy clarification or local test is not an activated production implementation or Mainnet authorization. CP-0651 and CP-0651-A remain the basis of this dossier until a formally approved superseding version exists.
