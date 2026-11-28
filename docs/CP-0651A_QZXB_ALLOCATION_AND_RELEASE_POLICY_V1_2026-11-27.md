@@ -16,7 +16,7 @@ This dossier uses CP-0651 together with the CP-0651-A allocation/release policy:
 | Separate protocol burn reserve | 1,000,000,000 QZXB |
 | **Gross accounting ceiling** | **7,000,000,000 QZXB** |
 
-This is 1B owner Genesis plus six 1B accounting labels. The historical 10B / 3B mining model is not active in this dossier. Block subsidy is zero; producers receive canonical transaction fees only.
+This dossier defines the sole owner-confirmed CP-0651-A allocation policy: 1B owner Genesis plus six 1B accounting labels. Block subsidy is zero; producers receive canonical transaction fees only.
 
 An accounting ceiling is not an issued token, wallet balance, spendable balance, funded treasury account or automatic mint authority. Until a canonical release operation and valid Mainnet authorization exist, the six non-owner labels remain non-circulating and non-spendable.
 
