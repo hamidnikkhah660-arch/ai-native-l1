@@ -1,6 +1,7 @@
 # QRun Technical Readiness and Sponsorship Milestone Plan v1
 
-**Date:** 2026-10-29  
+**Original plan date:** 2026-10-29  
+**Economic-policy alignment update:** 2026-11-29 (CP-0651-A)  
 **Status:** Public proposal for scoped support; no sponsor, contract, cash revenue, or production release is claimed.  
 **Project:** QRun Blockchain (native coin design: QZXB)  
 **Contact:** hamidnikkhah660@gmail.com
