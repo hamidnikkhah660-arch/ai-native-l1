@@ -1,4 +1,8 @@
-# QuantumZXB - Master Engineering and Ecosystem Roadmap v0.2
+> **HISTORICAL ARCHIVE — ECONOMIC ASSUMPTIONS SUPERSEDED (updated 2026-11-29):** This roadmap records earlier 10B-era and legacy allocation assumptions. They are retained for history only and are not the current QZXB policy. The sole current owner-confirmed policy is CP-0651-A: 7B gross accounting ceiling, 1B owner Genesis allocation, five operational 1B categories, separate 1B protocol burn reserve, zero block subsidy and canonical-transaction-fee-only producer compensation. See the [current economics guide](../economics.html) and [CP-0651-A dossier](CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md).
+>
+> The roadmap's technical milestones remain historical planning context; use the current release-status page and technical readiness plan for present-day status.
+
+# QuantumZXB - Master Engineering and Ecosystem Roadmap v0.2 (Historical Archive)
 Date: 2026-10-20
 Status: Public engineering roadmap aligned with the repository review. Milestones are evidence-based; no public-network launch date is promised.
 
