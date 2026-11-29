@@ -265,12 +265,104 @@ impl IdentityGenerationStateStore {
     /// The caller must first verify the detached issuer signature on record_bytes.
     /// Advancing a generation also requires a signed transition from the currently persisted
     /// record digest to the exact new record digest. Every state change is persisted atomically.
+    /// Observe an issuer-signed record after detached-signature verification by the caller.
+    /// Ordinary first-seen identities must be ACTIVE.
     pub fn observe_signed_record(
         &self,
         record_bytes: &[u8],
         record: &KeyRecord,
         rotation_wire: Option<&[u8]>,
     ) -> Result<(), IdentityGenerationError> {
+        self.observe_signed_record_inner(record_bytes, record, rotation_wire, false)
+    }
+
+    /// Allow first-seen REVOKED tombstones only after the enclosing Q6GA-authorized peer set
+    /// has been verified. This must not be used for unauthenticated or local peer-set input.
+    pub(crate) fn observe_q6ga_authorized_signed_record(
+        &self,
+        record_bytes: &[u8],
+        record: &KeyRecord,
+        rotation_wire: Option<&[u8]>,
+    ) -> Result<(), IdentityGenerationError> {
+        self.observe_signed_record_inner(record_bytes, record, rotation_wire, true)
+    }
+    /// Preflight the exact signed record against the currently opened NIG1 high-water.
+    /// This performs every identity, generation, lifecycle and NRT1 check without writing.
+    /// The writer lock remains held by this store, so the subsequent observe call cannot race
+    /// with another writer for the same identity tuple.
+    pub fn validate_signed_record_transition(
+        &self,
+        record_bytes: &[u8],
+        record: &KeyRecord,
+        rotation_wire: Option<&[u8]>,
+    ) -> Result<(), IdentityGenerationError> {
+        self.validate_signed_record_transition_inner(record_bytes, record, rotation_wire, false)
+    }
+
+    /// Mainnet-only preflight for an identity record enclosed by an already verified Q6GA v3
+    /// peer set. It is the only preflight path that may seed an initial REVOKED tombstone.
+    pub(crate) fn validate_q6ga_authorized_signed_record_transition(
+        &self,
+        record_bytes: &[u8],
+        record: &KeyRecord,
+        rotation_wire: Option<&[u8]>,
+    ) -> Result<(), IdentityGenerationError> {
+        self.validate_signed_record_transition_inner(record_bytes, record, rotation_wire, true)
+    }
+
+    fn validate_signed_record_transition_inner(
+        &self,
+        record_bytes: &[u8],
+        record: &KeyRecord,
+        rotation_wire: Option<&[u8]>,
+        allow_initial_revocation: bool,
+    ) -> Result<(), IdentityGenerationError> {
+        let current = self
+            .state
+            .lock()
+            .map_err(|_| IdentityGenerationError::Persistence)?;
+        self.calculate_signed_record_transition(
+            record_bytes,
+            record,
+            rotation_wire,
+            allow_initial_revocation,
+            &current,
+        )?;
+        Ok(())
+    }
+
+    fn observe_signed_record_inner(
+        &self,
+        record_bytes: &[u8],
+        record: &KeyRecord,
+        rotation_wire: Option<&[u8]>,
+        allow_initial_revocation: bool,
+    ) -> Result<(), IdentityGenerationError> {
+        let mut current = self
+            .state
+            .lock()
+            .map_err(|_| IdentityGenerationError::Persistence)?;
+        if let Some(next) = self.calculate_signed_record_transition(
+            record_bytes,
+            record,
+            rotation_wire,
+            allow_initial_revocation,
+            &current,
+        )? {
+            persist_atomic(&self.path, &next.encode(&self.identity))?;
+            *current = next;
+        }
+        Ok(())
+    }
+
+    fn calculate_signed_record_transition(
+        &self,
+        record_bytes: &[u8],
+        record: &KeyRecord,
+        rotation_wire: Option<&[u8]>,
+        allow_initial_revocation: bool,
+        current: &PersistedState,
+    ) -> Result<Option<PersistedState>, IdentityGenerationError> {
         let decoded = decode_key_record(record_bytes)
             .map_err(|_| IdentityGenerationError::RecordMalformed)?;
         if &decoded != record
@@ -285,24 +377,19 @@ impl IdentityGenerationStateStore {
         let record_digest: [u8; 32] = Sha256::digest(record_bytes).into();
         let identity_digest = identity_projection_digest(record_bytes)?;
         let new_state = state_to_byte(record.state);
-        let mut current = self
-            .state
-            .lock()
-            .map_err(|_| IdentityGenerationError::Persistence)?;
 
         if current.high_generation == 0 {
-            if record.state != KeyState::Active {
+            if record.state != KeyState::Active
+                && !(allow_initial_revocation && record.state == KeyState::Revoked)
+            {
                 return Err(IdentityGenerationError::InvalidInitialState);
             }
-            let next = PersistedState {
+            return Ok(Some(PersistedState {
                 high_generation: record.generation,
                 record_digest,
                 identity_digest,
                 state: new_state,
-            };
-            persist_atomic(&self.path, &next.encode(&self.identity))?;
-            *current = next;
-            return Ok(());
+            }));
         }
 
         if record.generation < current.high_generation {
@@ -311,7 +398,7 @@ impl IdentityGenerationStateStore {
 
         if record.generation == current.high_generation {
             if record_digest == current.record_digest && new_state == current.state {
-                return Ok(());
+                return Ok(None);
             }
             if current.state == 3 {
                 return Err(IdentityGenerationError::RevokedTerminal);
@@ -322,15 +409,12 @@ impl IdentityGenerationStateStore {
             if !permitted_lifecycle_change {
                 return Err(IdentityGenerationError::SameGenerationMutation);
             }
-            let next = PersistedState {
+            return Ok(Some(PersistedState {
                 high_generation: record.generation,
                 record_digest,
                 identity_digest,
                 state: new_state,
-            };
-            persist_atomic(&self.path, &next.encode(&self.identity))?;
-            *current = next;
-            return Ok(());
+            }));
         }
 
         if current.state == 3 {
@@ -342,17 +426,14 @@ impl IdentityGenerationStateStore {
             return Err(IdentityGenerationError::RotationMismatch);
         }
         let rotation = rotation_wire.ok_or(IdentityGenerationError::RotationMissing)?;
-        self.verify_rotation_statement(rotation, &current, record.generation, &record_digest)?;
+        self.verify_rotation_statement(rotation, current, record.generation, &record_digest)?;
 
-        let next = PersistedState {
+        Ok(Some(PersistedState {
             high_generation: record.generation,
             record_digest,
             identity_digest,
             state: new_state,
-        };
-        persist_atomic(&self.path, &next.encode(&self.identity))?;
-        *current = next;
-        Ok(())
+        }))
     }
 
     fn verify_rotation_statement(

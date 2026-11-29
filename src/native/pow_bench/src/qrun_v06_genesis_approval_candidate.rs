@@ -575,6 +575,14 @@ impl QRunV06GenesisApproval {
     pub fn owner_account(&self) -> [u8; 32] {
         self.owner_account
     }
+    /// Scope required by the Mainnet live-update verifier.
+    pub fn version_scope(&self) -> (u16, u8) {
+        (self.version, self.scope)
+    }
+    /// Owner verification keys; callers must verify Q6GA before relying on them.
+    pub fn owner_public_keys(&self) -> ([u8; 32], [u8; ML_DSA_65_PUBLIC_KEY_BYTES]) {
+        (self.ed25519_public_key, self.mldsa65_public_key)
+    }
     pub fn descriptor_commitment(&self) -> [u8; 32] {
         self.descriptor_commitment
     }

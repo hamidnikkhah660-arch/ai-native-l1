@@ -604,3 +604,9 @@ mod windows_volume_identity_probe;
 mod windows_store_adapter_harness;
 
 pub mod external_cas_offhost_anchor_protocol_v2_candidate;
+// CP-01B12 review-only candidate modules; no live runtime caller is included in this branch commit.
+pub mod qrun_v06_mainnet_peer_update_candidate;
+pub mod qrun_v06_mainnet_peer_update_journal_candidate;
+pub mod qrun_v06_peer_endpoint_candidate;
+pub mod qrun_v06_peer_session_revocation_candidate;
+pub mod qrun_v06_peer_set_snapshot_candidate;
