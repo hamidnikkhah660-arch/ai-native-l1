@@ -20,7 +20,7 @@ This document gives prospective sponsors, grant reviewers, operators, and engine
 - GitHub Actions passed Rust formatting, all-target compilation, full Rust test execution, plus Windows two-node signed-transaction, invalid-signature rejection, peer propagation, replay, paged archive synchronization, inter-page reorganisation and stale-cursor checks for the public-release PR.
 - ML-DSA-65 verification and hybrid-signature formats exist in research code; this does not mean post-quantum protection is active across every production path.
 - EVM/revm is an isolated integration lab; canonical EVM execution in native QRun state is not claimed as complete.
-- QZXB's latest owner-directed design targets 10,000,000,000 units at Genesis to one owner account, with zero later minting and zero block subsidy. Canonical production integration is not complete. Older allocation and halving/subsidy proposals are historical and superseded for this target.
+- CP-0651-A is the sole current owner-confirmed QZXB economic policy: a 7,000,000,000 gross accounting ceiling comprising a 1,000,000,000 owner Genesis allocation, five operational purpose categories of 1,000,000,000 each, and a separate 1,000,000,000 protocol burn reserve. Block subsidy is zero; producers receive canonical transaction fees only. The policy does not itself issue tokens, create transferable balances or activate Mainnet; release controls and production integration remain gated. Earlier 10B/4B-owner and 3B-mining/halving models are historical and superseded.
 
 ## Proposed funded milestones
 
@@ -33,7 +33,7 @@ The project welcomes cash, infrastructure, independent engineering, research or 
 **Deliverables**
 - Versioned release-candidate SHA and signed or otherwise independently recorded source/binary hashes.
 - One canonical network/profile specification: network ID, Genesis commitment, consensus fingerprint, wire/schema versions, owner public account ID and monetary rules.
-- Explicit supersession table for legacy 4B, v0.4 percentage-bucket and 3B mining/halving models.
+- Explicitly classify prior 10B/4B-owner, v0.4 percentage-bucket and 3B mining/halving proposals as historical and superseded; CP-0651-A is the only current economic policy.
 - Reproducible build and test commands, dependencies, known limitations, vulnerability-reporting route and test evidence.
 
 **Acceptance evidence**
@@ -58,11 +58,11 @@ The project welcomes cash, infrastructure, independent engineering, research or 
 
 ### M2 — Consensus and monetary invariants
 
-**Objective:** freeze and verify the intended 10B Genesis/no-subsidy design across all canonical state-transition paths.
+**Objective:** freeze and verify CP-0651-A's 7B gross accounting ceiling, owner Genesis allocation, five operational categories, separate burn reserve, zero block subsidy and canonical-transaction-fee-only producer compensation across all canonical state-transition paths.
 
 **Deliverables**
 - Genesis, block production, import, fork choice, durable storage, restart, replay and checkpoint paths enforce one identical monetary profile.
-- Tests prove total issuance never exceeds the Genesis allocation; no later minting or block subsidy is accepted; fees cannot create supply; reorgs and recovery cannot reopen issuance.
+- Tests prove the 7B gross accounting ceiling cannot be exceeded; block subsidy remains zero; producers receive only canonical transaction fees; category releases require the prescribed policy fingerprint, category-cap check, authorized signatures, evidence and replay protection; fees, reorgs and recovery cannot create supply or duplicate a release. The issuance-versus-pre-issued-treasury-transfer mechanism must be explicitly frozen before production activation.
 - Independent analysis of timestamp bounds, difficulty/retarget extremes, hash-rate shifts, chainwork and adversarial-peer behavior.
 - A written security/economic analysis of fee-only proof-of-work incentives, including how miners/operators are expected to remain available when no block subsidy exists.
 
