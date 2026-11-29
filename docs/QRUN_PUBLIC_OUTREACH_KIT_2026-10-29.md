@@ -1,4 +1,6 @@
-# QRun Public Outreach Kit — 2026-10-29
+# QRun Public Outreach Kit — original edition 2026-10-29
+
+**Current-policy alignment:** updated 2026-11-29. CP-0651-A is the sole current native QZXB economic policy; superseded economic models have been removed from active outreach copy.
 
 ## Positioning
 
