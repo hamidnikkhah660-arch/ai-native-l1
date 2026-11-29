@@ -1,4 +1,6 @@
-# QRun Public Outreach Kit — 2026-10-29
+# QRun Public Outreach Kit — original edition 2026-10-29
+
+**Current-policy alignment:** updated 2026-11-29. CP-0651-A is the sole current native QZXB economic policy; superseded economic models have been removed from active outreach copy.
 
 ## Positioning
 
@@ -8,7 +10,7 @@ The source repository and website are public. The running node remains **experim
 
 ## What is concrete today
 
-The latest owner-directed supply target in CP-0437 is exactly 10,000,000,000 QZXB at Genesis to one owner account, with zero post-Genesis minting and zero block subsidy. Older v0.4 percentage allocations and the 3B mining/halving model are historical and superseded for this target. Fee-only block-production economics is still an open release gate; this target is not a live or publicly spendable balance.
+The sole current owner-confirmed native QZXB economic policy is CP-0651-A: a 7,000,000,000 QZXB gross accounting ceiling comprising a 1,000,000,000 QZXB owner Genesis allocation, five operational purpose categories of 1,000,000,000 QZXB each (community/public distribution; exchange, market and liquidity integration; marketing and growth; developers, security and infrastructure; and financial/strategic supporters), plus a separate 1,000,000,000 QZXB protocol burn reserve. Block subsidy is zero; producers receive canonical transaction fees only. These are accounting ceilings and conditional release categories, not issued or spendable balances, automatic mint authority, market value or Mainnet activation. Earlier 10B, 4B-owner and 3B-mining/halving proposals are historical and superseded. See the current [economics guide](https://hamidnikkhah660-arch.github.io/ai-native-l1/economics.html) and [CP-0651-A allocation/release dossier](https://github.com/hamidnikkhah660-arch/ai-native-l1/blob/main/docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md).
 
 The active experimental branch is separate from the public curated main baseline. Test counts must always include their branch and date: the older curated baseline recorded 735/735 library tests; the newer working branch lists 1,187 tests across Cargo targets, while test execution results are documented separately in the release-gate record.
 
@@ -101,7 +103,7 @@ The project is a Rust-first Layer-1 research programme. Its source includes proo
 
 One lesson from this work is that a passing local test is not the same as a live public network. A process binding to an all-interface port does not prove that a router or ISP allows inbound traffic. A local Genesis balance is not a publicly transferable balance. A market indexer is not a market, and a token with a familiar ticker is not an authentic quote asset. Those distinctions are reflected in the release documents.
 
-QRun's current node is experimental public-alpha. Production Mainnet, external multi-operator convergence, an independent protocol/security review, a public explorer, and genuine QZXB/USDT liquidity are not claimed as live. The selected candidate economic direction is 10 billion QZXB at Genesis, all assigned to the owner, with no further minting and no block subsidy; this is a candidate protocol direction, not proof that public funds are available. Fee-only block production needs explicit analysis of incentives and security economics.
+QRun's current node is experimental public-alpha. Production Mainnet, external multi-operator convergence, an independent protocol/security review, a public explorer, and genuine QZXB/USDT liquidity are not claimed as live. The current owner-confirmed CP-0651-A policy sets a 7,000,000,000 QZXB gross accounting ceiling: 1B for the owner Genesis allocation, five conditional 1B operational purpose categories, and a separate 1B protocol burn reserve. Block subsidy is zero and producers receive canonical transaction fees only. These accounting ceilings do not represent issued or spendable balances, and Mainnet release implementation and authorization remain incomplete. Earlier 10B/4B-owner and 3B-mining proposals are historical and superseded. Fee-only proof-of-work incentives and security economics still require independent analysis.
 
 I would welcome contributions from Rust protocol engineers, independent operators, security/cryptography reviewers, EVM developers, and AI/ML researchers. The highest-value next steps are independent multi-host tests for network identity, synchronization, restart/recovery and matching state roots; reproducible builds; and review of consensus and rollback assumptions.
 

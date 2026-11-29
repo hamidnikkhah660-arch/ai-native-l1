@@ -51,7 +51,7 @@ The project can link individual publications when verified publication pages, DO
 - Recorded maintainer-checkout regression: Rust format check, locked/offline all-target check and tests passed; the reviewed checkout reported 736/736 library tests and no failures in the remaining test targets.
 - Selected hash-pinned ML-DSA-65 verification fixture: 53 cases (48 expected-valid, 5 expected-invalid).
 - Local EVM fixed-supply contract, wallet-console and loopback-server test suites passed for a separate QX testnet experiment.
-- Candidate monetary-policy arithmetic cross-check: proposed 10B design cap, 4B founder / 3B mining-security / 3B public-goods envelopes, and a simulated four-year block-height halving schedule.
+- Current owner-confirmed CP-0651-A economic policy: 7B gross accounting ceiling, comprising a 1B owner Genesis allocation, five 1B operational purpose categories and a separate 1B protocol burn reserve; zero block subsidy and canonical-transaction-fee-only producer compensation. This policy is not proof of issuance, spendable balances, Mainnet activation or market value.
 
 These are dated engineering-regression results and scoped test evidence, not a third-party security audit, a throughput benchmark, or a production-readiness certificate. Native Genesis/issuance integration, independent anti-rollback trust, canonical EVM integration, an independent public devnet and external security review remain open.
 
@@ -70,7 +70,7 @@ QuantumZXB welcomes direct proposals from:
 
 Suggested subject lines: QuantumZXB collaboration; QuantumZXB sponsorship; Protocol/cryptography review; AI/LLM research; Mining/benchmark research; Exchange/platform technical inquiry. Include the organisation, relevant prior work, the opportunity, deliverables, timeline, proposed funding or resource commitment, and measurable acceptance criteria.
 
-Potential sponsor and contributor allocations are conditional proposals, not existing awards. The current policy proposes up to 1B native coins for a sponsor and a 0.1B–1B contributor/professional pool, both carved out of the founder's existing 4B design envelope, conditional on written milestones and accepted work. No return, token price or award is promised.
+Any future QZXB award or release must follow CP-0651-A and its written authorization, evidence and milestone controls. The 1B financial/strategic-supporters category and the 1B developers/security/infrastructure category are two of the five operational categories inside the 7B gross accounting ceiling; neither is an additional allocation outside that ceiling, and neither creates an automatic entitlement. There is no current 4B founder allocation, separate 0.1B–1B contributor pool, promised sponsor award, token price or financial return.
 
 Public code contributions can also be proposed through the GitHub repository. Do not send passwords, private keys, wallet seed phrases, recovery codes or sensitive vulnerability details by ordinary email or public issue.
 

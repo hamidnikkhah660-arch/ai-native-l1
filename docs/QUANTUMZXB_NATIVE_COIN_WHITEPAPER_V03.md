@@ -1,6 +1,8 @@
-> **Current-policy note (2026-10-24):** v0.3 updates allocation wording only; engineering/test statements retain their cited review dates. Native QZXB mainnet and liquid native-coin market are not represented as launched.
+> **HISTORICAL ARCHIVE — ECONOMIC POLICY SUPERSEDED (updated 2026-11-29):** This white paper snapshot preserves earlier 10B/legacy allocation assumptions for historical reference only. Those assumptions, including any 4B-owner or 3B-mining design, are not current and must not be used in investor, partner, exchange, grant or public-facing materials. The sole current owner-confirmed policy is CP-0651-A: a 7B gross accounting ceiling (1B owner Genesis allocation + five operational 1B categories + separate 1B protocol burn reserve), zero block subsidy and canonical-transaction-fee-only producer compensation. The accounting ceilings are not issued balances or Mainnet activation. Use the [current economics guide](../economics.html) and [CP-0651-A dossier](CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md).
+>
+> Engineering and test statements in this archived document retain their original review dates and scope; they are not current release qualification.
 
-# QuantumZXB - AI-Native L1 Native Coin and Ecosystem White Paper
+# QuantumZXB - AI-Native L1 Native Coin and Ecosystem White Paper (Historical v0.2 Archive)
 ## Version 0.2 - Public Technical Engineering White Paper
 
 Date: 20 October 2026
