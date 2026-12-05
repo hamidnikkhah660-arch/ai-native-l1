@@ -1,4 +1,4 @@
-name: QuantumZXB independent runner connectivity audit
+name: QuantumZXB independent runner Funnel TLS audit
 
 on:
   push:
@@ -7,27 +7,22 @@ on:
   workflow_dispatch:
     inputs:
       seed_host:
-        description: Publicly advertised Seed host (no secrets)
+        description: Tailscale Funnel DNS hostname
         required: true
-        default: "176.58.90.46"
+        default: "heymed.tail2a756d.ts.net"
         type: string
-      advertised_port:
-        description: Advertised external endpoint port
+      funnel_port:
+        description: Public Funnel TLS port
         required: true
         default: "443"
         type: string
-      p2p_port:
-        description: Seed P2P listener port
-        required: true
-        default: "30336"
-        type: string
       expected_network_id:
-        description: Expected Network ID (recorded for correlation only)
+        description: Expected Network ID (correlation only)
         required: true
         default: "633b5dfc16fb2ec1825baf924ae7f7f16bf2006f8b64441a57692a3531722712"
         type: string
       expected_profile_id:
-        description: Expected Profile ID (recorded for correlation only)
+        description: Expected Profile ID (correlation only)
         required: true
         default: "a0a057d72c11253386bfe90d428bccbc44ebc86fc84e04e3682193a99d8805c4"
         type: string
@@ -40,91 +35,95 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  external-tcp-probe:
-    name: External runner TCP reachability (read-only)
+  external-funnel-tls:
+    name: External runner TLS ingress verification (read-only)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Probe advertised and P2P endpoints
+      - name: Verify public Funnel TCP and TLS
         env:
-          SEED_HOST: ${{ inputs.seed_host || '176.58.90.46' }}
-          ADVERTISED_PORT: ${{ inputs.advertised_port || '443' }}
-          P2P_PORT: ${{ inputs.p2p_port || '30336' }}
-          EXPECTED_NETWORK_ID: ${{ inputs.expected_network_id || '633b5dfc16fb2ec1825baf924ae7f7f16bf2006f8b64441a57692a3531722712' }}
-          EXPECTED_PROFILE_ID: ${{ inputs.expected_profile_id || 'a0a057d72c11253386bfe90d428bccbc44ebc86fc84e04e3682193a99d8805c4' }}
+          SEED_HOST: \${{ inputs.seed_host || 'heymed.tail2a756d.ts.net' }}
+          FUNNEL_PORT: \${{ inputs.funnel_port || '443' }}
+          EXPECTED_NETWORK_ID: \${{ inputs.expected_network_id || '633b5dfc16fb2ec1825baf924ae7f7f16bf2006f8b64441a57692a3531722712' }}
+          EXPECTED_PROFILE_ID: \${{ inputs.expected_profile_id || 'a0a057d72c11253386bfe90d428bccbc44ebc86fc84e04e3682193a99d8805c4' }}
         run: |
           python3 - <<'PY'
-          import json, os, socket, sys, time
+          import json, os, socket, ssl, sys, time
           from datetime import datetime, timezone
 
           host = os.environ["SEED_HOST"].strip()
           network_id = os.environ["EXPECTED_NETWORK_ID"].strip()
           profile_id = os.environ["EXPECTED_PROFILE_ID"].strip()
-
-          def parse_port(name):
-              value = int(os.environ[name])
-              if not 1 <= value <= 65535:
-                  raise ValueError(f"{name} must be in 1..65535")
-              return value
-
-          try:
-              ports = [("advertised_endpoint", parse_port("ADVERTISED_PORT")),
-                       ("p2p_listener", parse_port("P2P_PORT"))]
-          except Exception as exc:
-              print(f"INPUT_VALIDATION=FAIL: {exc}")
+          port = int(os.environ["FUNNEL_PORT"])
+          if not 1 <= port <= 65535:
+              print("INPUT_VALIDATION=FAIL")
               sys.exit(2)
 
-          results = []
-          for label, port in ports:
-              attempts = []
-              for attempt in range(1, 6):
-                  started = time.monotonic()
-                  try:
-                      with socket.create_connection((host, port), timeout=8):
-                          elapsed_ms = round((time.monotonic() - started) * 1000, 2)
-                          attempts.append({"attempt": attempt, "connected": True,
-                                           "elapsed_ms": elapsed_ms})
-                          break
-                  except OSError as exc:
-                      attempts.append({"attempt": attempt, "connected": False,
-                                       "error": type(exc).__name__})
-                      time.sleep(2)
-              results.append({"endpoint": label, "host": host, "port": port,
-                              "connected": any(x["connected"] for x in attempts),
-                              "attempts": attempts})
+          attempts = []
+          context = ssl.create_default_context()
+          for attempt in range(1, 4):
+              started = time.monotonic()
+              try:
+                  raw = socket.create_connection((host, port), timeout=10)
+                  tcp_ms = round((time.monotonic() - started) * 1000, 2)
+                  with context.wrap_socket(raw, server_hostname=host) as tls:
+                      tls_ms = round((time.monotonic() - started) * 1000, 2)
+                      cert = tls.getpeercert()
+                      attempts.append({
+                          "attempt": attempt,
+                          "tcp_connected": True,
+                          "tls_verified": True,
+                          "tcp_elapsed_ms": tcp_ms,
+                          "tls_elapsed_ms": tls_ms,
+                          "tls_version": tls.version(),
+                          "cipher": tls.cipher()[0] if tls.cipher() else None,
+                          "certificate_subject": cert.get("subject", []),
+                          "certificate_sans": cert.get("subjectAltName", [])
+                      })
+                  break
+              except Exception as exc:
+                  attempts.append({
+                      "attempt": attempt,
+                      "tcp_connected": False,
+                      "tls_verified": False,
+                      "error": type(exc).__name__,
+                      "detail": str(exc)[:240]
+                  })
+                  time.sleep(2)
 
+          success = any(x.get("tls_verified") for x in attempts)
           report = {
-              "audit": "QZXB_EXTERNAL_RUNNER_TCP_REACHABILITY_ONLY",
+              "audit": "QZXB_EXTERNAL_TAILSCALE_FUNNEL_TLS_INGRESS_ONLY",
               "observed_at_utc": datetime.now(timezone.utc).isoformat(),
               "runner": "GitHub-hosted ubuntu-latest",
               "host": host,
+              "port": port,
               "declared_network_id": network_id,
               "declared_profile_id": profile_id,
-              "network_identity_verified": False,
-              "peer_handshake_verified": False,
+              "tcp_reachable": any(x.get("tcp_connected") for x in attempts),
+              "tls_certificate_verified": success,
+              "qrun_peer_handshake_verified": False,
               "ledger_sync_verified": False,
-              "results": results
+              "attempts": attempts
           }
-          encoded = json.dumps(report, indent=2)
-          print(encoded)
-          with open("external-connectivity-report.json", "w", encoding="utf-8") as f:
-              f.write(encoded + "\n")
+          print(json.dumps(report, indent=2))
+          with open("external-funnel-tls-report.json", "w", encoding="utf-8") as f:
+              json.dump(report, f, indent=2)
+              f.write("\\n")
 
           summary = [
-              "## QuantumZXB external connectivity audit",
+              "## QuantumZXB external Funnel TLS audit",
               "",
-              f"- Host: `{host}`",
-              f"- Declared Network ID: `{network_id}`",
-              f"- Declared Profile ID: `{profile_id}`",
-              "- Network identity / peer handshake / ledger sync: **NOT VERIFIED by this TCP-only probe**",
+              "Funnel endpoint: " + host + ":" + str(port),
+              "TCP reachable: " + str(report["tcp_reachable"]),
+              "TLS certificate/hostname verified: " + str(success),
+              "QRUN peer handshake / ledger sync: NOT VERIFIED by this TLS-only probe",
+              "Declared Network ID: " + network_id + " (not independently verified)",
+              "Declared Profile ID: " + profile_id + " (not independently verified)",
               ""
           ]
-          for item in results:
-              status = "PASS" if item["connected"] else "FAIL"
-              summary.append(f"- {item['endpoint']} ({host}:{item['port']}): **{status}**")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-              f.write("\n".join(summary) + "\n")
-
-          if not all(item["connected"] for item in results):
+              f.write("\\n".join(summary) + "\\n")
+          if not success:
               sys.exit(1)
           PY
