@@ -1,31 +1,10 @@
-name: QuantumZXB independent runner Funnel TLS audit
+name: QuantumZXB independent runner Noise handshake audit
 
 on:
   push:
     branches:
       - audit/qzxb-independent-runner-connectivity-20261205
   workflow_dispatch:
-    inputs:
-      seed_host:
-        description: Tailscale Funnel DNS hostname
-        required: true
-        default: "heymed.tail2a756d.ts.net"
-        type: string
-      funnel_port:
-        description: Public Funnel TLS port
-        required: true
-        default: "443"
-        type: string
-      expected_network_id:
-        description: Expected Network ID (correlation only)
-        required: true
-        default: "633b5dfc16fb2ec1825baf924ae7f7f16bf2006f8b64441a57692a3531722712"
-        type: string
-      expected_profile_id:
-        description: Expected Profile ID (correlation only)
-        required: true
-        default: "a0a057d72c11253386bfe90d428bccbc44ebc86fc84e04e3682193a99d8805c4"
-        type: string
 
 permissions:
   contents: read
@@ -35,95 +14,160 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  external-funnel-tls:
-    name: External runner TLS ingress verification (read-only)
+  external-qrun-noise:
+    name: External TLS plus pinned QRUN Noise XX handshake
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Verify public Funnel TCP and TLS
+      - name: Build and run read-only external peer handshake probe
         env:
-          SEED_HOST: ${{ inputs.seed_host || 'heymed.tail2a756d.ts.net' }}
-          FUNNEL_PORT: ${{ inputs.funnel_port || '443' }}
-          EXPECTED_NETWORK_ID: ${{ inputs.expected_network_id || '633b5dfc16fb2ec1825baf924ae7f7f16bf2006f8b64441a57692a3531722712' }}
-          EXPECTED_PROFILE_ID: ${{ inputs.expected_profile_id || 'a0a057d72c11253386bfe90d428bccbc44ebc86fc84e04e3682193a99d8805c4' }}
+          CARGO_TERM_COLOR: never
         run: |
-          python3 - <<'PY'
-          import json, os, socket, ssl, sys, time
-          from datetime import datetime, timezone
+          rustc --version
+          cargo --version
+          mkdir -p /tmp/qzxb-noise-probe/src
+          cat > /tmp/qzxb-noise-probe/Cargo.toml <<'EOF'
+          [package]
+          name = "qzxb-noise-probe"
+          version = "0.1.0"
+          edition = "2021"
 
-          host = os.environ["SEED_HOST"].strip()
-          network_id = os.environ["EXPECTED_NETWORK_ID"].strip()
-          profile_id = os.environ["EXPECTED_PROFILE_ID"].strip()
-          port = int(os.environ["FUNNEL_PORT"])
-          if not 1 <= port <= 65535:
-              print("INPUT_VALIDATION=FAIL")
-              sys.exit(2)
+          [dependencies]
+          snow = "=0.9.6"
+          rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+          webpki-roots = "=1.0.11"
+          getrandom = "=0.2.16"
+          EOF
+          cat > /tmp/qzxb-noise-probe/src/main.rs <<'EOF'
+          use rustls::{ClientConfig, ClientConnection, RootCertStore, StreamOwned};
+          use snow::{params::NoiseParams, Builder};
+          use std::{
+              error::Error,
+              io::{Read, Write},
+              net::{TcpStream, ToSocketAddrs},
+              sync::Arc,
+              time::Duration,
+          };
 
-          attempts = []
-          context = ssl.create_default_context()
-          for attempt in range(1, 4):
-              started = time.monotonic()
-              try:
-                  raw = socket.create_connection((host, port), timeout=10)
-                  tcp_ms = round((time.monotonic() - started) * 1000, 2)
-                  with context.wrap_socket(raw, server_hostname=host) as tls:
-                      tls_ms = round((time.monotonic() - started) * 1000, 2)
-                      cert = tls.getpeercert()
-                      attempts.append({
-                          "attempt": attempt,
-                          "tcp_connected": True,
-                          "tls_verified": True,
-                          "tcp_elapsed_ms": tcp_ms,
-                          "tls_elapsed_ms": tls_ms,
-                          "tls_version": tls.version(),
-                          "cipher": tls.cipher()[0] if tls.cipher() else None,
-                          "certificate_subject": cert.get("subject", []),
-                          "certificate_sans": cert.get("subjectAltName", [])
-                      })
-                  break
-              except Exception as exc:
-                  attempts.append({
-                      "attempt": attempt,
-                      "tcp_connected": False,
-                      "tls_verified": False,
-                      "error": type(exc).__name__,
-                      "detail": str(exc)[:240]
-                  })
-                  time.sleep(2)
+          const HOST: &str = "heymed.tail2a756d.ts.net";
+          const PORT: u16 = 443;
+          const NETWORK_ID_HEX: &str =
+              "633b5dfc16fb2ec1825baf924ae7f7f16bf2006f8b64441a57692a3531722712";
+          const PROFILE_ID_HEX: &str =
+              "a0a057d72c11253386bfe90d428bccbc44ebc86fc84e04e3682193a99d8805c4";
+          const EXPECTED_SERVER_STATIC_HEX: &str =
+              "9899d6d17d1659df8befcca2bf3ebe19ebe106a8c3d9bd0a4f06d141db3af508";
+          const NOISE_PATTERN: &str = "Noise_XX_25519_ChaChaPoly_SHA256";
+          const PROLOGUE_DOMAIN: &[u8] = b"QRUN-V06-QFP6-PEER-NOISE-XX-V1\0";
 
-          success = any(x.get("tls_verified") for x in attempts)
-          report = {
-              "audit": "QZXB_EXTERNAL_TAILSCALE_FUNNEL_TLS_INGRESS_ONLY",
-              "observed_at_utc": datetime.now(timezone.utc).isoformat(),
-              "runner": "GitHub-hosted ubuntu-latest",
-              "host": host,
-              "port": port,
-              "declared_network_id": network_id,
-              "declared_profile_id": profile_id,
-              "tcp_reachable": any(x.get("tcp_connected") for x in attempts),
-              "tls_certificate_verified": success,
-              "qrun_peer_handshake_verified": False,
-              "ledger_sync_verified": False,
-              "attempts": attempts
+          fn decode_hex(input: &str) -> Result<Vec<u8>, Box<dyn Error>> {
+              if input.len() % 2 != 0 {
+                  return Err("odd-length hex".into());
+              }
+              let mut out = Vec::with_capacity(input.len() / 2);
+              for i in (0..input.len()).step_by(2) {
+                  out.push(u8::from_str_radix(&input[i..i + 2], 16)?);
+              }
+              Ok(out)
           }
-          print(json.dumps(report, indent=2))
-          with open("external-funnel-tls-report.json", "w", encoding="utf-8") as f:
-              json.dump(report, f, indent=2)
-              f.write("\\n")
 
-          summary = [
-              "## QuantumZXB external Funnel TLS audit",
-              "",
-              "Funnel endpoint: " + host + ":" + str(port),
-              "TCP reachable: " + str(report["tcp_reachable"]),
-              "TLS certificate/hostname verified: " + str(success),
-              "QRUN peer handshake / ledger sync: NOT VERIFIED by this TLS-only probe",
-              "Declared Network ID: " + network_id + " (not independently verified)",
-              "Declared Profile ID: " + profile_id + " (not independently verified)",
-              ""
-          ]
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-              f.write("\\n".join(summary) + "\\n")
-          if not success:
-              sys.exit(1)
-          PY
+          fn write_handshake(stream: &mut impl Write, bytes: &[u8]) -> Result<(), Box<dyn Error>> {
+              if bytes.is_empty() || bytes.len() > 1024 || bytes.len() > u16::MAX as usize {
+                  return Err("invalid handshake frame length".into());
+              }
+              stream.write_all(&(bytes.len() as u16).to_be_bytes())?;
+              stream.write_all(bytes)?;
+              stream.flush()?;
+              Ok(())
+          }
+
+          fn read_handshake(stream: &mut impl Read) -> Result<Vec<u8>, Box<dyn Error>> {
+              let mut length = [0u8; 2];
+              stream.read_exact(&mut length)?;
+              let length = u16::from_be_bytes(length) as usize;
+              if length == 0 || length > 1024 {
+                  return Err("invalid remote handshake frame length".into());
+              }
+              let mut bytes = vec![0u8; length];
+              stream.read_exact(&mut bytes)?;
+              Ok(bytes)
+          }
+
+          fn main() -> Result<(), Box<dyn Error>> {
+              let network: [u8; 32] = decode_hex(NETWORK_ID_HEX)?.try_into()
+                  .map_err(|_| "invalid Network ID width")?;
+              let profile: [u8; 32] = decode_hex(PROFILE_ID_HEX)?.try_into()
+                  .map_err(|_| "invalid Profile ID width")?;
+              let expected_server: [u8; 32] = decode_hex(EXPECTED_SERVER_STATIC_HEX)?.try_into()
+                  .map_err(|_| "invalid pinned server key width")?;
+
+              let mut socket = None;
+              for address in (HOST, PORT).to_socket_addrs()? {
+                  if let Ok(stream) = TcpStream::connect_timeout(&address, Duration::from_secs(10)) {
+                      socket = Some(stream);
+                      break;
+                  }
+              }
+              let socket = socket.ok_or("could not connect to public Funnel endpoint")?;
+              socket.set_nodelay(true)?;
+              socket.set_read_timeout(Some(Duration::from_secs(12)))?;
+              socket.set_write_timeout(Some(Duration::from_secs(12)))?;
+
+              let mut roots = RootCertStore::empty();
+              roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
+              let tls_config = ClientConfig::builder()
+                  .with_root_certificates(roots)
+                  .with_no_client_auth();
+              let server_name = HOST.to_owned().try_into()?;
+              let connection = ClientConnection::new(Arc::new(tls_config), server_name)?;
+              let mut tls = StreamOwned::new(connection, socket);
+              while tls.conn.is_handshaking() {
+                  tls.conn.complete_io(&mut tls.sock)?;
+              }
+              println!("PUBLIC_FUNNEL_TLS=PASS");
+              println!("TLS_VERSION={:?}", tls.conn.protocol_version());
+
+              let mut local_private = [0u8; 32];
+              getrandom::getrandom(&mut local_private)?;
+              let mut prologue = Vec::with_capacity(PROLOGUE_DOMAIN.len() + 64);
+              prologue.extend_from_slice(PROLOGUE_DOMAIN);
+              prologue.extend_from_slice(&network);
+              prologue.extend_from_slice(&profile);
+
+              let params: NoiseParams = NOISE_PATTERN.parse()?;
+              let mut handshake = Builder::new(params)
+                  .prologue(&prologue)
+                  .local_private_key(&local_private)
+                  .build_initiator()?;
+
+              let mut message = vec![0u8; 1024];
+              let first_len = handshake.write_message(&[], &mut message)?;
+              write_handshake(&mut tls, &message[..first_len])?;
+
+              let second = read_handshake(&mut tls)?;
+              let mut payload = vec![0u8; 1024];
+              let payload_len = handshake.read_message(&second, &mut payload)?;
+              if payload_len != 0 {
+                  return Err("unexpected payload in responder Noise message".into());
+              }
+              let remote = handshake.get_remote_static()
+                  .ok_or("responder omitted its Noise static key")?;
+              if remote != expected_server {
+                  return Err("responder Noise static key does not match bootstrap pin".into());
+              }
+
+              let third_len = handshake.write_message(&[], &mut message)?;
+              write_handshake(&mut tls, &message[..third_len])?;
+              let _transport = handshake.into_transport_mode()?;
+
+              println!("QRUN_NOISE_XX_HANDSHAKE=PASS");
+              println!("SERVER_NOISE_STATIC_KEY_PIN=PASS");
+              println!("NETWORK_ID_PROLOGUE_BINDING=PASS");
+              println!("PROFILE_ID_PROLOGUE_BINDING=PASS");
+              println!("REMOTE_PEER_IDENTITY=PINNED_TO_BOOTSTRAP_KEY");
+              println!("LEDGER_SYNC=NOT_TESTED");
+              println!("APPLICATION_HISTORY_EXCHANGE=NOT_TESTED");
+              Ok(())
+          }
+          EOF
+          cargo run --manifest-path /tmp/qzxb-noise-probe/Cargo.toml --release
