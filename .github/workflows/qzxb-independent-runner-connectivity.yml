@@ -1,0 +1,127 @@
+name: QuantumZXB independent runner connectivity audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      seed_host:
+        description: Publicly advertised Seed host (no secrets)
+        required: true
+        default: "176.58.90.46"
+        type: string
+      advertised_port:
+        description: Advertised external endpoint port
+        required: true
+        default: "443"
+        type: string
+      p2p_port:
+        description: Seed P2P listener port
+        required: true
+        default: "30336"
+        type: string
+      expected_network_id:
+        description: Expected Network ID (recorded for correlation only)
+        required: true
+        default: "633b5dfc16fb2ec1825baf924ae7f7f16bf2006f8b64441a57692a3531722712"
+        type: string
+      expected_profile_id:
+        description: Expected Profile ID (recorded for correlation only)
+        required: true
+        default: "a0a057d72c11253386bfe90d428bccbc44ebc86fc84e04e3682193a99d8805c4"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qzxb-independent-runner-connectivity
+  cancel-in-progress: false
+
+jobs:
+  external-tcp-probe:
+    name: External runner TCP reachability (read-only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe advertised and P2P endpoints
+        env:
+          SEED_HOST: ${{ inputs.seed_host }}
+          ADVERTISED_PORT: ${{ inputs.advertised_port }}
+          P2P_PORT: ${{ inputs.p2p_port }}
+          EXPECTED_NETWORK_ID: ${{ inputs.expected_network_id }}
+          EXPECTED_PROFILE_ID: ${{ inputs.expected_profile_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, socket, sys, time
+          from datetime import datetime, timezone
+
+          host = os.environ["SEED_HOST"].strip()
+          network_id = os.environ["EXPECTED_NETWORK_ID"].strip()
+          profile_id = os.environ["EXPECTED_PROFILE_ID"].strip()
+
+          def parse_port(name):
+              value = int(os.environ[name])
+              if not 1 <= value <= 65535:
+                  raise ValueError(f"{name} must be in 1..65535")
+              return value
+
+          try:
+              ports = [("advertised_endpoint", parse_port("ADVERTISED_PORT")),
+                       ("p2p_listener", parse_port("P2P_PORT"))]
+          except Exception as exc:
+              print(f"INPUT_VALIDATION=FAIL: {exc}")
+              sys.exit(2)
+
+          results = []
+          for label, port in ports:
+              attempts = []
+              for attempt in range(1, 6):
+                  started = time.monotonic()
+                  try:
+                      with socket.create_connection((host, port), timeout=8):
+                          elapsed_ms = round((time.monotonic() - started) * 1000, 2)
+                          attempts.append({"attempt": attempt, "connected": True,
+                                           "elapsed_ms": elapsed_ms})
+                          break
+                  except OSError as exc:
+                      attempts.append({"attempt": attempt, "connected": False,
+                                       "error": type(exc).__name__})
+                      time.sleep(2)
+              results.append({"endpoint": label, "host": host, "port": port,
+                              "connected": any(x["connected"] for x in attempts),
+                              "attempts": attempts})
+
+          report = {
+              "audit": "QZXB_EXTERNAL_RUNNER_TCP_REACHABILITY_ONLY",
+              "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+              "runner": "GitHub-hosted ubuntu-latest",
+              "host": host,
+              "declared_network_id": network_id,
+              "declared_profile_id": profile_id,
+              "network_identity_verified": False,
+              "peer_handshake_verified": False,
+              "ledger_sync_verified": False,
+              "results": results
+          }
+          encoded = json.dumps(report, indent=2)
+          print(encoded)
+          with open("external-connectivity-report.json", "w", encoding="utf-8") as f:
+              f.write(encoded + "\n")
+
+          summary = [
+              "## QuantumZXB external connectivity audit",
+              "",
+              f"- Host: `{host}`",
+              f"- Declared Network ID: `{network_id}`",
+              f"- Declared Profile ID: `{profile_id}`",
+              "- Network identity / peer handshake / ledger sync: **NOT VERIFIED by this TCP-only probe**",
+              ""
+          ]
+          for item in results:
+              status = "PASS" if item["connected"] else "FAIL"
+              summary.append(f"- {item['endpoint']} ({host}:{item['port']}): **{status}**")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(summary) + "\n")
+
+          if not all(item["connected"] for item in results):
+              sys.exit(1)
+          PY
