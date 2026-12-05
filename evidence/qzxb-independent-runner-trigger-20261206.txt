@@ -1,0 +1,9 @@
+QuantumZXB zero-value public-testnet independent runner retest trigger.
+
+Seed configuration SHA-256: 2433076b345db3be71e9db1c8044b3307fbc92e8a6c39de9f1c78e3e0e749172
+Q6TR generation: 3
+Q6TR artifact SHA-256: 205474cb9a61d3bc0445bb4ffb8fd86afc08e8f9ae872a7b88912290de20900b
+Q6TR generation-3 digest: 78ede12ae3938b139ebfec86e34e63231d95d46e5d867595f51d78d6704596e7
+Parent generation-2 digest: 43dc1b23e2b298bbf9cefee5f728ac73e56441d646e160578beee4463332ac62
+
+Local Q6PT1 managed READ and canonical status/block API checks passed on the zero-value public testnet. This commit only triggers the isolated external TLS + pinned Noise XX handshake workflow. It does not assert ledger sync, finality, account inclusion, Mainnet readiness, or real-value market authorization.
