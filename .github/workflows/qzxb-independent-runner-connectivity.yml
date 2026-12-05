@@ -1,6 +1,9 @@
 name: QuantumZXB independent runner connectivity audit
 
 on:
+  push:
+    branches:
+      - audit/qzxb-independent-runner-connectivity-20261205
   workflow_dispatch:
     inputs:
       seed_host:
@@ -44,11 +47,11 @@ jobs:
     steps:
       - name: Probe advertised and P2P endpoints
         env:
-          SEED_HOST: ${{ inputs.seed_host }}
-          ADVERTISED_PORT: ${{ inputs.advertised_port }}
-          P2P_PORT: ${{ inputs.p2p_port }}
-          EXPECTED_NETWORK_ID: ${{ inputs.expected_network_id }}
-          EXPECTED_PROFILE_ID: ${{ inputs.expected_profile_id }}
+          SEED_HOST: ${{ inputs.seed_host || '176.58.90.46' }}
+          ADVERTISED_PORT: ${{ inputs.advertised_port || '443' }}
+          P2P_PORT: ${{ inputs.p2p_port || '30336' }}
+          EXPECTED_NETWORK_ID: ${{ inputs.expected_network_id || '633b5dfc16fb2ec1825baf924ae7f7f16bf2006f8b64441a57692a3531722712' }}
+          EXPECTED_PROFILE_ID: ${{ inputs.expected_profile_id || 'a0a057d72c11253386bfe90d428bccbc44ebc86fc84e04e3682193a99d8805c4' }}
         run: |
           python3 - <<'PY'
           import json, os, socket, sys, time
@@ -105,7 +108,7 @@ jobs:
           encoded = json.dumps(report, indent=2)
           print(encoded)
           with open("external-connectivity-report.json", "w", encoding="utf-8") as f:
-              f.write(encoded + "\n")
+              f.write(encoded + "\\n")
 
           summary = [
               "## QuantumZXB external connectivity audit",
@@ -120,7 +123,7 @@ jobs:
               status = "PASS" if item["connected"] else "FAIL"
               summary.append(f"- {item['endpoint']} ({host}:{item['port']}): **{status}**")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-              f.write("\n".join(summary) + "\n")
+              f.write("\\n".join(summary) + "\\n")
 
           if not all(item["connected"] for item in results):
               sys.exit(1)
