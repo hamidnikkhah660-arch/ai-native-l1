@@ -137,7 +137,7 @@ jobs:
               let qhs_id=request_id+1; let mut qhs=Vec::with_capacity(192);
               qhs.extend_from_slice(b"Q6HS"); qhs.extend_from_slice(&1u16.to_be_bytes()); qhs.extend_from_slice(&1u16.to_be_bytes());
               qhs.extend_from_slice(&qhs_id.to_be_bytes()); qhs.extend_from_slice(&network); qhs.extend_from_slice(&profile); qhs.extend_from_slice(tip);
-              qhs.extend_from_slice(&[0u8;32]); qhs.extend_from_slice(&[0u8;32]); qhs.extend_from_slice(&1u64.to_be_bytes());
+              qhs.extend_from_slice(&[0u8;32]); qhs.extend_from_slice(&[0u8;32]); qhs.extend_from_slice(&height.to_be_bytes());
               qhs.extend_from_slice(&1u16.to_be_bytes()); qhs.extend_from_slice(&0u16.to_be_bytes()); qhs.extend_from_slice(&1_048_576u32.to_be_bytes());
               if qhs.len()!=192{return Err("internal Q6HS width error".into());}
               write_record(&mut transport2,&mut tls2,&qhs)?;
@@ -165,7 +165,7 @@ jobs:
               }
               if assembled.len()!=total || <[u8;32]>::from(Sha256::digest(&assembled))!=digest{return Err("Q6HC page digest/length mismatch".into());}
               if assembled.len()<80 || &assembled[..4]!=b"Q6HP" || u64::from_be_bytes(assembled[8..16].try_into()?)!=qhs_id ||
-                 assembled[16..48]!=tip[..] || u64::from_be_bytes(assembled[56..64].try_into()?)!=1 {
+                 assembled[16..48]!=tip[..] || u64::from_be_bytes(assembled[56..64].try_into()?)!=height {
                    return Err("Q6HP page header binding rejected".into());
               }
               let entries=u16::from_be_bytes([assembled[72],assembled[73]]);
