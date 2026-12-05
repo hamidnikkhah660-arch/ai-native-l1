@@ -1,4 +1,4 @@
-name: QuantumZXB independent runner Noise handshake audit
+name: QuantumZXB independent runner Q6HS-Q6HC history transport audit
 
 on:
   push:
@@ -14,21 +14,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  external-qrun-noise:
-    name: External TLS plus pinned QRUN Noise XX handshake
+  external-qrun-history:
+    name: External TLS, Noise XX, Q6HI-Q6HR and Q6HS-Q6HC
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Build and run read-only external peer handshake probe
+      - name: Build and run read-only external history transport probe
         env:
           CARGO_TERM_COLOR: never
         run: |
           rustc --version
           cargo --version
-          mkdir -p /tmp/qzxb-noise-probe/src
-          cat > /tmp/qzxb-noise-probe/Cargo.toml <<'EOF'
+          mkdir -p /tmp/qzxb-history-probe/src
+          cat > /tmp/qzxb-history-probe/Cargo.toml <<'EOF'
           [package]
-          name = "qzxb-noise-probe"
+          name = "qzxb-history-probe"
           version = "0.1.0"
           edition = "2021"
 
@@ -37,137 +37,127 @@ jobs:
           rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
           webpki-roots = "=1.0.11"
           getrandom = "=0.2.16"
+          sha2 = "=0.10.8"
           EOF
-          cat > /tmp/qzxb-noise-probe/src/main.rs <<'EOF'
+          cat > /tmp/qzxb-history-probe/src/main.rs <<'EOF'
           use rustls::{ClientConfig, ClientConnection, RootCertStore, StreamOwned};
-          use snow::{params::NoiseParams, Builder};
-          use std::{
-              error::Error,
-              io::{Read, Write},
-              net::{TcpStream, ToSocketAddrs},
-              sync::Arc,
-              time::Duration,
-          };
+          use sha2::{Digest, Sha256};
+          use snow::{params::NoiseParams, Builder, TransportState};
+          use std::{error::Error, io::{Read, Write}, net::{TcpStream, ToSocketAddrs}, sync::Arc, time::Duration};
 
           const HOST: &str = "heymed.tail2a756d.ts.net";
           const PORT: u16 = 443;
-          const NETWORK_ID_HEX: &str =
-              "633b5dfc16fb2ec1825baf924ae7f7f16bf2006f8b64441a57692a3531722712";
-          const PROFILE_ID_HEX: &str =
-              "a0a057d72c11253386bfe90d428bccbc44ebc86fc84e04e3682193a99d8805c4";
-          const EXPECTED_SERVER_STATIC_HEX: &str =
-              "9899d6d17d1659df8befcca2bf3ebe19ebe106a8c3d9bd0a4f06d141db3af508";
-          const NOISE_PATTERN: &str = "Noise_XX_25519_ChaChaPoly_SHA256";
-          const PROLOGUE_DOMAIN: &[u8] = b"QRUN-V06-QFP6-PEER-NOISE-XX-V1\0";
+          const NETWORK: &str = "633b5dfc16fb2ec1825baf924ae7f7f16bf2006f8b64441a57692a3531722712";
+          const PROFILE: &str = "a0a057d72c11253386bfe90d428bccbc44ebc86fc84e04e3682193a99d8805c4";
+          const SERVER_PIN: &str = "9899d6d17d1659df8befcca2bf3ebe19ebe106a8c3d9bd0a4f06d141db3af508";
+          const DOMAIN: &[u8] = b"QRUN-V06-QFP6-PEER-NOISE-XX-V1\0";
+          const MAX_RECORD: usize = 16 * 1024 * 1024 + 4096;
 
-          fn decode_hex(input: &str) -> Result<Vec<u8>, Box<dyn Error>> {
-              if input.len() % 2 != 0 {
-                  return Err("odd-length hex".into());
-              }
-              let mut out = Vec::with_capacity(input.len() / 2);
-              for i in (0..input.len()).step_by(2) {
-                  out.push(u8::from_str_radix(&input[i..i + 2], 16)?);
-              }
-              Ok(out)
+          fn unhex(s: &str) -> Result<Vec<u8>, Box<dyn Error>> {
+              if s.len() % 2 != 0 { return Err("odd hex".into()); }
+              (0..s.len()).step_by(2).map(|i| Ok(u8::from_str_radix(&s[i..i+2],16)?)).collect()
           }
-
-          fn write_handshake(stream: &mut impl Write, bytes: &[u8]) -> Result<(), Box<dyn Error>> {
-              if bytes.is_empty() || bytes.len() > 1024 || bytes.len() > u16::MAX as usize {
-                  return Err("invalid handshake frame length".into());
-              }
-              stream.write_all(&(bytes.len() as u16).to_be_bytes())?;
-              stream.write_all(bytes)?;
-              stream.flush()?;
-              Ok(())
+          fn write_record(t: &mut TransportState, s: &mut impl Write, p: &[u8]) -> Result<(),Box<dyn Error>> {
+              let mut c=vec![0u8;p.len()+16];
+              let n=t.write_message(p,&mut c)?; c.truncate(n);
+              s.write_all(&(c.len() as u32).to_be_bytes())?; s.write_all(&c)?; s.flush()?; Ok(())
           }
-
-          fn read_handshake(stream: &mut impl Read) -> Result<Vec<u8>, Box<dyn Error>> {
-              let mut length = [0u8; 2];
-              stream.read_exact(&mut length)?;
-              let length = u16::from_be_bytes(length) as usize;
-              if length == 0 || length > 1024 {
-                  return Err("invalid remote handshake frame length".into());
-              }
-              let mut bytes = vec![0u8; length];
-              stream.read_exact(&mut bytes)?;
-              Ok(bytes)
+          fn read_record(t: &mut TransportState, s: &mut impl Read) -> Result<Vec<u8>,Box<dyn Error>> {
+              let mut l=[0u8;4]; s.read_exact(&mut l)?;
+              let n=u32::from_be_bytes(l) as usize;
+              if n<16 || n>MAX_RECORD { return Err("invalid Noise record length".into()); }
+              let mut c=vec![0u8;n]; s.read_exact(&mut c)?;
+              let mut p=vec![0u8;n]; let m=t.read_message(&c,&mut p)?; p.truncate(m); Ok(p)
           }
+          fn main() -> Result<(),Box<dyn Error>> {
+              let network: [u8;32]=unhex(NETWORK)?.try_into().map_err(|_|"network width")?;
+              let profile: [u8;32]=unhex(PROFILE)?.try_into().map_err(|_|"profile width")?;
+              let pin: [u8;32]=unhex(SERVER_PIN)?.try_into().map_err(|_|"pin width")?;
+              let socket=(HOST,PORT).to_socket_addrs()?.find_map(|a|TcpStream::connect_timeout(&a,Duration::from_secs(10)).ok()).ok_or("public endpoint unreachable")?;
+              socket.set_nodelay(true)?; socket.set_read_timeout(Some(Duration::from_secs(40)))?; socket.set_write_timeout(Some(Duration::from_secs(40)))?;
+              let mut roots=RootCertStore::empty(); roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
+              let cfg=ClientConfig::builder().with_root_certificates(roots).with_no_client_auth();
+              let name=HOST.to_owned().try_into()?;
+              let mut tls=StreamOwned::new(ClientConnection::new(Arc::new(cfg),name)?,socket);
+              while tls.conn.is_handshaking(){tls.conn.complete_io(&mut tls.sock)?;}
+              if tls.conn.protocol_version()!=Some(rustls::ProtocolVersion::TLSv1_3){return Err("TLS 1.3 required".into());}
+              println!("PUBLIC_FUNNEL_TLS13=PASS");
 
-          fn main() -> Result<(), Box<dyn Error>> {
-              let network: [u8; 32] = decode_hex(NETWORK_ID_HEX)?.try_into()
-                  .map_err(|_| "invalid Network ID width")?;
-              let profile: [u8; 32] = decode_hex(PROFILE_ID_HEX)?.try_into()
-                  .map_err(|_| "invalid Profile ID width")?;
-              let expected_server: [u8; 32] = decode_hex(EXPECTED_SERVER_STATIC_HEX)?.try_into()
-                  .map_err(|_| "invalid pinned server key width")?;
+              let mut local=[0u8;32]; getrandom::getrandom(&mut local)?;
+              let mut prologue=DOMAIN.to_vec(); prologue.extend_from_slice(&network); prologue.extend_from_slice(&profile);
+              let params:NoiseParams="Noise_XX_25519_ChaChaPoly_SHA256".parse()?;
+              let mut hs=Builder::new(params).prologue(&prologue).local_private_key(&local).build_initiator()?;
+              let mut msg=vec![0u8;1024]; let n=hs.write_message(&[],&mut msg)?;
+              tls.write_all(&(n as u16).to_be_bytes())?; tls.write_all(&msg[..n])?; tls.flush()?;
+              let mut len=[0u8;2]; tls.read_exact(&mut len)?; let n=u16::from_be_bytes(len) as usize;
+              if n==0 || n>1024{return Err("bad Noise handshake frame".into());}
+              let mut second=vec![0u8;n]; tls.read_exact(&mut second)?;
+              let mut payload=vec![0u8;1024]; if hs.read_message(&second,&mut payload)?!=0{return Err("unexpected Noise payload".into());}
+              if hs.get_remote_static()!=Some(pin.as_slice()){return Err("server static-key pin mismatch".into());}
+              let n=hs.write_message(&[],&mut msg)?; tls.write_all(&(n as u16).to_be_bytes())?; tls.write_all(&msg[..n])?; tls.flush()?;
+              let mut transport=hs.into_transport_mode()?;
+              println!("QRUN_NOISE_XX_PINNED=PASS");
 
-              let mut socket = None;
-              for address in (HOST, PORT).to_socket_addrs()? {
-                  if let Ok(stream) = TcpStream::connect_timeout(&address, Duration::from_secs(10)) {
-                      socket = Some(stream);
-                      break;
+              let request_id=0x515A584230000001u64;
+              let mut hi=Vec::with_capacity(80); hi.extend_from_slice(b"Q6HI"); hi.extend_from_slice(&1u16.to_be_bytes()); hi.extend_from_slice(&0u16.to_be_bytes()); hi.extend_from_slice(&request_id.to_be_bytes()); hi.extend_from_slice(&network); hi.extend_from_slice(&profile);
+              write_record(&mut transport,&mut tls,&hi)?;
+              let hr=read_record(&mut transport,&mut tls)?;
+              if hr.len()!=152 || &hr[..4]!=b"Q6HR" || u16::from_be_bytes([hr[4],hr[5]])!=1 || u64::from_be_bytes(hr[8..16].try_into()?)!=request_id || hr[16..48]!=network || hr[48..80]!=profile{return Err("Q6HR response binding rejected".into());}
+              let height=u64::from_be_bytes(hr[80..88].try_into()?);
+              let tip=&hr[88..120]; let execution_tip=&hr[120..152];
+              if tip.iter().all(|b|*b==0)||execution_tip.iter().all(|b|*b==0){return Err("zero Q6HR tip".into());}
+              println!("Q6HI_Q6HR_APPLICATION_STATUS=PASS");
+              println!("SOURCE_HEIGHT={height}");
+              println!("SOURCE_CONSENSUS_TIP={}",tip.iter().map(|b|format!("{b:02x}")).collect::<String>());
+              println!("SOURCE_EXECUTION_TIP={}",execution_tip.iter().map(|b|format!("{b:02x}")).collect::<String>());
+
+              // Read-only one-block bootstrap probe. Parent anchors are intentionally zero here;
+              // the returned page is checked for transport/chunk integrity only, not ledger admission.
+              let qhs_id=request_id+1; let mut qhs=Vec::with_capacity(192);
+              qhs.extend_from_slice(b"Q6HS"); qhs.extend_from_slice(&1u16.to_be_bytes()); qhs.extend_from_slice(&1u16.to_be_bytes());
+              qhs.extend_from_slice(&qhs_id.to_be_bytes()); qhs.extend_from_slice(&network); qhs.extend_from_slice(&profile); qhs.extend_from_slice(tip);
+              qhs.extend_from_slice(&[0u8;32]); qhs.extend_from_slice(&[0u8;32]); qhs.extend_from_slice(&1u64.to_be_bytes());
+              qhs.extend_from_slice(&1u16.to_be_bytes()); qhs.extend_from_slice(&0u16.to_be_bytes()); qhs.extend_from_slice(&1_048_576u32.to_be_bytes());
+              if qhs.len()!=192{return Err("internal Q6HS width error".into());}
+              write_record(&mut transport,&mut tls,&qhs)?;
+              let first=read_record(&mut transport,&mut tls)?;
+              if first.len()<96 || &first[..4]!=b"Q6HC"{return Err(format!("expected Q6HC, received {} bytes with magic {:?}",first.len(),first.get(..4)).into());}
+              let count=u32::from_be_bytes(first[20..24].try_into()?) as usize;
+              let total=u32::from_be_bytes(first[24..28].try_into()?) as usize;
+              let req=u64::from_be_bytes(first[8..16].try_into()?);
+              let digest:[u8;32]=first[64..96].try_into()?;
+              if req!=qhs_id || u32::from_be_bytes(first[16..20].try_into()?)!=0 || count==0 || count>400 || total==0 || total>16*1024*1024+1024{return Err("invalid first Q6HC chunk metadata".into());}
+              let mut assembled=Vec::with_capacity(total);
+              let mut frame=first;
+              for index in 0..count {
+                  if frame.len()<96 || &frame[..4]!=b"Q6HC" || u64::from_be_bytes(frame[8..16].try_into()?)!=qhs_id ||
+                     u32::from_be_bytes(frame[16..20].try_into()?) as usize!=index ||
+                     u32::from_be_bytes(frame[20..24].try_into()?) as usize!=count ||
+                     u32::from_be_bytes(frame[24..28].try_into()?) as usize!=total ||
+                     frame[32..64]!=tip[..] || frame[64..96]!=digest[..] {
+                       return Err(format!("Q6HC chunk {index} metadata/order mismatch").into());
                   }
+                  let plen=u32::from_be_bytes(frame[28..32].try_into()?) as usize;
+                  if frame.len()!=96+plen{return Err("Q6HC chunk length mismatch".into());}
+                  assembled.extend_from_slice(&frame[96..]);
+                  if index+1<count { frame=read_record(&mut transport,&mut tls)?; }
               }
-              let socket = socket.ok_or("could not connect to public Funnel endpoint")?;
-              socket.set_nodelay(true)?;
-              socket.set_read_timeout(Some(Duration::from_secs(40)))?;
-              socket.set_write_timeout(Some(Duration::from_secs(40)))?;
-
-              let mut roots = RootCertStore::empty();
-              roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
-              let tls_config = ClientConfig::builder()
-                  .with_root_certificates(roots)
-                  .with_no_client_auth();
-              let server_name = HOST.to_owned().try_into()?;
-              let connection = ClientConnection::new(Arc::new(tls_config), server_name)?;
-              let mut tls = StreamOwned::new(connection, socket);
-              while tls.conn.is_handshaking() {
-                  tls.conn.complete_io(&mut tls.sock)?;
+              if assembled.len()!=total || <[u8;32]>::from(Sha256::digest(&assembled))!=digest{return Err("Q6HC page digest/length mismatch".into());}
+              if assembled.len()<80 || &assembled[..4]!=b"Q6HP" || u64::from_be_bytes(assembled[8..16].try_into()?)!=qhs_id ||
+                 assembled[16..48]!=tip[..] || u64::from_be_bytes(assembled[56..64].try_into()?)!=1 {
+                   return Err("Q6HP page header binding rejected".into());
               }
-              println!("PUBLIC_FUNNEL_TLS=PASS");
-              println!("TLS_VERSION={:?}", tls.conn.protocol_version());
-
-              let mut local_private = [0u8; 32];
-              getrandom::getrandom(&mut local_private)?;
-              let mut prologue = Vec::with_capacity(PROLOGUE_DOMAIN.len() + 64);
-              prologue.extend_from_slice(PROLOGUE_DOMAIN);
-              prologue.extend_from_slice(&network);
-              prologue.extend_from_slice(&profile);
-
-              let params: NoiseParams = NOISE_PATTERN.parse()?;
-              let mut handshake = Builder::new(params)
-                  .prologue(&prologue)
-                  .local_private_key(&local_private)
-                  .build_initiator()?;
-
-              let mut message = vec![0u8; 1024];
-              let first_len = handshake.write_message(&[], &mut message)?;
-              write_handshake(&mut tls, &message[..first_len])?;
-
-              let second = read_handshake(&mut tls)?;
-              let mut payload = vec![0u8; 1024];
-              let payload_len = handshake.read_message(&second, &mut payload)?;
-              if payload_len != 0 {
-                  return Err("unexpected payload in responder Noise message".into());
-              }
-              let remote = handshake.get_remote_static()
-                  .ok_or("responder omitted its Noise static key")?;
-              if remote != expected_server {
-                  return Err("responder Noise static key does not match bootstrap pin".into());
-              }
-
-              let third_len = handshake.write_message(&[], &mut message)?;
-              write_handshake(&mut tls, &message[..third_len])?;
-              let _transport = handshake.into_transport_mode()?;
-
-              println!("QRUN_NOISE_XX_HANDSHAKE=PASS");
-              println!("SERVER_NOISE_STATIC_KEY_PIN=PASS");
-              println!("NETWORK_ID_PROLOGUE_BINDING=PASS");
-              println!("PROFILE_ID_PROLOGUE_BINDING=PASS");
-              println!("REMOTE_PEER_IDENTITY=PINNED_TO_BOOTSTRAP_KEY");
-              println!("LEDGER_SYNC=NOT_TESTED");
-              println!("APPLICATION_HISTORY_EXCHANGE=NOT_TESTED");
+              let entries=u16::from_be_bytes([assembled[72],assembled[73]]);
+              if entries!=1{return Err(format!("expected one block envelope, got {entries}").into());}
+              println!("Q6HS_Q6HC_CHUNK_SEQUENCE=PASS");
+              println!("Q6HC_PAGE_SHA256=PASS");
+              println!("Q6HP_PAGE_HEADER=PASS");
+              println!("Q6HC_PAGE_BYTES={}",assembled.len());
+              println!("Q6HC_BLOCK_ENVELOPES={entries}");
+              println!("CONSENSUS_PARENT_VALIDATION=NOT_PERFORMED_ZERO_PARENT_ANCHOR");
+              println!("LEDGER_IMPORT=NOT_PERFORMED");
+              println!("RESTART_RECOVERY=NOT_PERFORMED");
               Ok(())
           }
           EOF
-          cargo run --manifest-path /tmp/qzxb-noise-probe/Cargo.toml --release
+          cargo run --manifest-path /tmp/qzxb-history-probe/Cargo.toml --release
