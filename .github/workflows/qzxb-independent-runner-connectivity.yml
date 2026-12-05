@@ -110,8 +110,8 @@ jobs:
               }
               let socket = socket.ok_or("could not connect to public Funnel endpoint")?;
               socket.set_nodelay(true)?;
-              socket.set_read_timeout(Some(Duration::from_secs(12)))?;
-              socket.set_write_timeout(Some(Duration::from_secs(12)))?;
+              socket.set_read_timeout(Some(Duration::from_secs(40)))?;
+              socket.set_write_timeout(Some(Duration::from_secs(40)))?;
 
               let mut roots = RootCertStore::empty();
               roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
