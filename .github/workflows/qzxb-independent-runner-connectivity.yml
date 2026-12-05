@@ -111,6 +111,27 @@ jobs:
               println!("SOURCE_CONSENSUS_TIP={}",tip.iter().map(|b|format!("{b:02x}")).collect::<String>());
               println!("SOURCE_EXECUTION_TIP={}",execution_tip.iter().map(|b|format!("{b:02x}")).collect::<String>());
 
+              // The deployed listener closes a Noise session after its bounded one-request window.
+              // Reconnect for the Q6HS page request; the responder retains the Q6HI-pinned snapshot.
+              drop(transport); drop(tls);
+              let socket2=(HOST,PORT).to_socket_addrs()?.find_map(|a|TcpStream::connect_timeout(&a,Duration::from_secs(10)).ok()).ok_or("second public endpoint connection failed")?;
+              socket2.set_nodelay(true)?; socket2.set_read_timeout(Some(Duration::from_secs(40)))?; socket2.set_write_timeout(Some(Duration::from_secs(40)))?;
+              let mut tls2=StreamOwned::new(ClientConnection::new(Arc::new(cfg.clone()),HOST.to_owned().try_into()?)?,socket2);
+              while tls2.conn.is_handshaking(){tls2.conn.complete_io(&mut tls2.sock)?;}
+              let mut local2=[0u8;32]; getrandom::getrandom(&mut local2)?;
+              let params2:NoiseParams="Noise_XX_25519_ChaChaPoly_SHA256".parse()?;
+              let mut hs2=Builder::new(params2).prologue(&prologue).local_private_key(&local2).build_initiator()?;
+              let mut msg2=vec![0u8;1024]; let n=hs2.write_message(&[],&mut msg2)?;
+              tls2.write_all(&(n as u16).to_be_bytes())?; tls2.write_all(&msg2[..n])?; tls2.flush()?;
+              let mut len2=[0u8;2]; tls2.read_exact(&mut len2)?; let n=u16::from_be_bytes(len2) as usize;
+              if n==0 || n>1024{return Err("bad second Noise handshake frame".into());}
+              let mut second2=vec![0u8;n]; tls2.read_exact(&mut second2)?;
+              let mut payload2=vec![0u8;1024]; if hs2.read_message(&second2,&mut payload2)?!=0{return Err("unexpected second Noise payload".into());}
+              if hs2.get_remote_static()!=Some(pin.as_slice()){return Err("second session server pin mismatch".into());}
+              let n=hs2.write_message(&[],&mut msg2)?; tls2.write_all(&(n as u16).to_be_bytes())?; tls2.write_all(&msg2[..n])?; tls2.flush()?;
+              let mut transport2=hs2.into_transport_mode()?;
+              println!("Q6HS_RECONNECTED_NOISE_SESSION=PASS");
+
               // Read-only one-block bootstrap probe. Parent anchors are intentionally zero here;
               // the returned page is checked for transport/chunk integrity only, not ledger admission.
               let qhs_id=request_id+1; let mut qhs=Vec::with_capacity(192);
@@ -119,8 +140,8 @@ jobs:
               qhs.extend_from_slice(&[0u8;32]); qhs.extend_from_slice(&[0u8;32]); qhs.extend_from_slice(&1u64.to_be_bytes());
               qhs.extend_from_slice(&1u16.to_be_bytes()); qhs.extend_from_slice(&0u16.to_be_bytes()); qhs.extend_from_slice(&1_048_576u32.to_be_bytes());
               if qhs.len()!=192{return Err("internal Q6HS width error".into());}
-              write_record(&mut transport,&mut tls,&qhs)?;
-              let first=read_record(&mut transport,&mut tls)?;
+              write_record(&mut transport2,&mut tls2,&qhs)?;
+              let first=read_record(&mut transport2,&mut tls2)?;
               if first.len()<96 || &first[..4]!=b"Q6HC"{return Err(format!("expected Q6HC, received {} bytes with magic {:?}",first.len(),first.get(..4)).into());}
               let count=u32::from_be_bytes(first[20..24].try_into()?) as usize;
               let total=u32::from_be_bytes(first[24..28].try_into()?) as usize;
@@ -140,7 +161,7 @@ jobs:
                   let plen=u32::from_be_bytes(frame[28..32].try_into()?) as usize;
                   if frame.len()!=96+plen{return Err("Q6HC chunk length mismatch".into());}
                   assembled.extend_from_slice(&frame[96..]);
-                  if index+1<count { frame=read_record(&mut transport,&mut tls)?; }
+                  if index+1<count { frame=read_record(&mut transport2,&mut tls2)?; }
               }
               if assembled.len()!=total || <[u8;32]>::from(Sha256::digest(&assembled))!=digest{return Err("Q6HC page digest/length mismatch".into());}
               if assembled.len()<80 || &assembled[..4]!=b"Q6HP" || u64::from_be_bytes(assembled[8..16].try_into()?)!=qhs_id ||
