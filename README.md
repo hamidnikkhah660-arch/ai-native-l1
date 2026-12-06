@@ -3,9 +3,9 @@
 **QRun** is the public brand of an independently developed native Layer-1 project; **QZXB** is the selected native-coin ticker and **QRun Blockchain** is the network name. The source contains a Rust-native ledger research programme, deterministic state/recovery candidates, authenticated peer-networking and release-integrity research, ML-DSA-65 and hybrid-identity work, an isolated EVM/revm smart-contract laboratory, candidate market-operation processing, wallet tooling and an AI-native ecosystem roadmap.
 
 
-## Public ecosystem status (2026-11-27)
+## Public ecosystem status (2026-12-07)
 
-The source repository and project website are public, and we are actively inviting independent node operators, code contributors, security reviewers, AI/ML researchers, application developers and milestone sponsors. **The running node remains experimental public-alpha; value-bearing native Mainnet and a genuine QZXB/USDT market are not live.** A public source tree is open for review/contribution; it is not a claim that candidate balances are publicly spendable.
+The source repository and project website remain public. QRun / QuantumZXB is presented as an experimental, zero-value technical-evaluation candidate; value-bearing native Mainnet, public circulating QZXB balances and a genuine QZXB/USDT market are not live. The latest Exchange Evaluation RC 0.1.6 archive has passed the reported package verifier and Stage-to-ZIP integrity checks. Those checks establish package integrity, not Active Seed source-to-binary provenance, independent security certification, public multi-operator network qualification or production financial readiness. See the [current technical status](status.html) and [RC 0.1.6 evaluation dossier](exchange-evaluation.html).
 
 - **Join the ecosystem:** [operator onboarding issue #72](https://github.com/hamidnikkhah660-arch/ai-native-l1/issues/72), [independent protocol review #73](https://github.com/hamidnikkhah660-arch/ai-native-l1/issues/73), [sponsors/contributors #1](https://github.com/hamidnikkhah660-arch/ai-native-l1/issues/1), and [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Current identity:** [QRun/QZXB brand decision](docs/CP-0464_QRUN_QZXB_BRAND_IDENTITY_2026-10-29.md).
@@ -19,9 +19,10 @@ The source repository and project website are public, and we are actively inviti
 - **Cryptography guide:** [ML-DSA-65, the selected 53-case fixture, hybrid-signature limits](cryptography.html).
 - **Current economics:** [CP-0651-A: final 7B allocation schedule and conditional release mechanics](economics.html).
 - **Allocation and release policy:** [CP-0651-A v1.1: five operational allocations, owner Genesis schedule, separate burn reserve and release controls](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md).
-- **Current Public Testnet readiness:** [Public status and ten release safeguards](status.html) — Q6GA v2 authorizes zero-value Public Testnet only. PR #198 remains an unmerged candidate with an empty bootstrap-peer list, unqualified public peer discovery/authenticated inbound identity, and no approved public Seed endpoint. The multi-peer Public Testnet is NOT LAUNCHED.
-- **Latest recovery engineering update (2026-11-27):** developer-reported CP-0795–CP-0807 work includes Railway/Anchor Vault failure-domain findings, Q6PA/QAR2/Noise recovery candidates and local abrupt-process-kill recovery tests (8/8 dedicated; 31/31 Anchor regression). These are local/report-based results, not public-host or production qualification. See the [dated status and remaining acceptance gates](status.html).
-- **Release status:** [Current source branch, test inventory, production blockers](status.html).
+- **Current release and network status:** [Public status and release safeguards](status.html). The owner-reported active Seed remains Gen3; Q6TR Gen4 is staging-only. The exchange-evaluation RC is a separate package and is not represented as a live public multi-peer network.
+- **Exchange Evaluation RC 0.1.6 (2026-12-07):** [exact archive identity, integrity evidence, scope and material limitations](exchange-evaluation.html). Archive SHA-256: `5C36BD9709BFEB0150472DA79F511899F41B751622253F00D8846DC492C4CA02`. Source-to-binary provenance for the Active Seed remains not established.
+- **Release status:** [Current technical status, active Seed protection and release gates](status.html).
+- **Public licensing overview:** [Existing Apache-2.0 code license, third-party notices and project-name boundaries](LICENSING.md).
 - **Contributions and sponsorship:** [How to submit a review, work plan or funding proposal](contribute.html).
 - **EVM toolchain security follow-up:** [Hardhat/EDR validation, clean dependency audit and CI coverage](docs/CP-0467_QRUN_EVM_TOOLCHAIN_DEPENDENCY_HARDENING_2026-10-29.md).
 - **Technical readiness and sponsorship milestones:** [M0–M6 deliverables, evidence gates, proposal format and zero-budget fallback](docs/QRUN_TECHNICAL_READINESS_AND_SPONSORSHIP_PLAN_V1_2026-10-29.md).
