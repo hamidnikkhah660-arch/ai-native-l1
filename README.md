@@ -17,7 +17,8 @@ The source repository and project website remain public. QRun / QuantumZXB is pr
 - **Global project site:** https://hamidnikkhah660-arch.github.io/ai-native-l1/
 - **Technology guide:** [Rust Layer-1 architecture and implementation boundaries](technology.html).
 - **Cryptography guide:** [ML-DSA-65, the selected 53-case fixture, hybrid-signature limits](cryptography.html).
-- **Current economics:** [CP-0651-A: final 7B allocation schedule and conditional release mechanics](economics.html).
+- **Current economics:** [CP-0651-A: final 7B allocation schedule, owner 100M/900M schedule, five conditional operational categories, separate burn reserve and release-state distinctions](economics.html).
+- **Persian economic policy dossier:** [CP-0651-A v1.1 — allocation and release mechanics](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27_FA.md).
 - **Allocation and release policy:** [CP-0651-A v1.1: five operational allocations, owner Genesis schedule, separate burn reserve and release controls](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md).
 - **Current release and network status:** [Public status and release safeguards](status.html). The owner-reported active Seed remains Gen3; Q6TR Gen4 is staging-only. The exchange-evaluation RC is a separate package and is not represented as a live public multi-peer network.
 - **Exchange Evaluation RC 0.1.6 (2026-12-07):** [exact archive identity, integrity evidence, scope and material limitations](exchange-evaluation.html). Archive SHA-256: `5C36BD9709BFEB0150472DA79F511899F41B751622253F00D8846DC492C4CA02`. Source-to-binary provenance for the Active Seed remains not established.
@@ -27,7 +28,7 @@ The source repository and project website remain public. QRun / QuantumZXB is pr
 - **EVM toolchain security follow-up:** [Hardhat/EDR validation, clean dependency audit and CI coverage](docs/CP-0467_QRUN_EVM_TOOLCHAIN_DEPENDENCY_HARDENING_2026-10-29.md).
 - **Technical readiness and sponsorship milestones:** [M0–M6 deliverables, evidence gates, proposal format and zero-budget fallback](docs/QRUN_TECHNICAL_READINESS_AND_SPONSORSHIP_PLAN_V1_2026-10-29.md).
 - **Source and contribution issues:** https://github.com/hamidnikkhah660-arch/ai-native-l1
-- **Latest experimental QRun source (not a production release):** [work branch](https://github.com/hamidnikkhah660-arch/ai-native-l1/tree/work/qzbe-v04-persistent-mining-20261026).
+- **Curated public source baseline:** [main branch](https://github.com/hamidnikkhah660-arch/ai-native-l1/tree/main). Experimental branches are development snapshots; branch recency does not establish review, release status or production readiness. Do not treat a work branch as the current supported release.
 - **Technical review and test evidence:** [CP-0343 report](docs/CP_0343_TECHNICAL_REVIEW_AND_TEST_RESULTS.md)
 - **Latest full curated source validation:** [CP-0347](docs/CP_0347_PUBLIC_CURATED_CHECKOUT_VALIDATION_2026-10-21.md) - **Latest founder/market-readiness docs:** [CP-0348](docs/CP_0348_FOUNDER_CREDENTIAL_MARKET_READINESS_2026-10-21.md)
 - **Current public release and source-evidence manifest:** [v1.8 manifest](docs/PUBLIC_RELEASE_MANIFEST_V18_2026-10-22.md)
@@ -108,7 +109,7 @@ The owner's 100M/900M schedule is distinct from the 1B exchange/market allocatio
 
 This policy is not an activated value-bearing Mainnet Genesis. The separate Q6GA v2 authorization remains zero-value Public Testnet only; release gates and independent verification remain mandatory.
 
-## Experimental branch test inventory and recorded validation (2026-10-29)
+## Historical experimental branch test inventory and recorded validation (2026-10-29)
 
 This is a historical test-inventory snapshot dated 2026-10-29 for an experimental source branch, not a statement about the current active branch or a production release.
 
