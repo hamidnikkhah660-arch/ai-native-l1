@@ -1,8 +1,10 @@
-QUANTUMZXB / AI-NATIVE L1 — PUBLIC SOURCE NOTICE
+QRun Blockchain / QZXB — PUBLIC SOURCE NOTICE
 
-QuantumZXB is the project's selected public working identity for the AI-Native L1 research project. QZXB is a proposed native-asset ticker only; it is not deployed or listed and has not been cleared in official trademark registers. Public search found an existing Ethereum token using the adjacent ZXB symbol; no uniqueness or clearance claim is made.
+QRun is the project's selected public brand and QRun Blockchain is the network name. QZXB is the selected native-coin ticker for the QRun network. The naming direction is not trademark-cleared, does not establish ticker availability, and does not mean that a value-bearing native Mainnet asset is deployed or listed. Do not confuse QZXB with the separate QX Sepolia test asset.
 
-This curated source tree is an experimental research project, not a production cryptocurrency, native Mainnet, investment offer, audited system, or authorization to use real funds. “Quantum” is branding only and does not claim end-to-end quantum-resistant security.
+This curated source tree is an experimental research and technical-evaluation project, not a production cryptocurrency, an active value-bearing native Mainnet, an investment offer, an independently audited system, or authorization to use real funds. “Quantum” in the project's identity is not a claim of end-to-end quantum-resistant security. Post-quantum and hybrid-signature work remains subject to integration and independent security qualification.
+
+The current native-asset economic policy is governed by CP-0651-A under the CP-0651 parent ceiling: a 7,000,000,000 QZXB gross accounting ceiling and zero block subsidy. Refer to the current economics page and policy document for allocation, release, issuance and burn distinctions. Do not revive superseded draft or historical monetary figures as current policy.
 
 The root Apache-2.0 license applies only to project-authored content within the scope described in LICENSES/README.md. File-specific licenses continue to apply. Third-party dependency license, copyright and notice rights remain with their respective owners.
 
