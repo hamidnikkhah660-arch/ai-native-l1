@@ -18,7 +18,7 @@ The source repository and project website remain public. QRun / QuantumZXB is pr
 - **Technology guide:** [Rust Layer-1 architecture and implementation boundaries](technology.html).
 - **Cryptography guide:** [ML-DSA-65, the selected 53-case fixture, hybrid-signature limits](cryptography.html).
 - **Current economics:** [CP-0651-A: final 7B allocation schedule, owner 100M/900M schedule, five conditional operational categories, separate burn reserve and release-state distinctions](economics.html).
-- **Persian economic policy dossier:** [CP-0651-A v1.1 — allocation and release mechanics](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27_FA.md).
+- **Economic policy dossier (English):** [CP-0651-A v1.1 — allocation and release mechanics](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md).
 - **Allocation and release policy:** [CP-0651-A v1.1: five operational allocations, owner Genesis schedule, separate burn reserve and release controls](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md).
 - **Current release and network status:** [Public status and release safeguards](status.html). The owner-reported active Seed remains Gen3; Q6TR Gen4 is staging-only. The exchange-evaluation RC is a separate package and is not represented as a live public multi-peer network.
 - **Exchange Evaluation RC 0.1.6 (2026-12-07):** [exact archive identity, integrity evidence, scope and material limitations](exchange-evaluation.html). Archive SHA-256: `5C36BD9709BFEB0150472DA79F511899F41B751622253F00D8846DC492C4CA02`. Source-to-binary provenance for the Active Seed remains not established.
@@ -104,7 +104,6 @@ An accounting ceiling is not an issued token, wallet balance, spendable balance,
 The owner's 100M/900M schedule is distinct from the 1B exchange/market allocation. A local test fixture is not a live Mainnet balance or proof of transferability. No QZXB Mainnet, public circulating balance, market price, exchange listing or liquidity pool is claimed.
 
 - **Complete English mechanics:** [CP-0651-A allocation and release dossier v1.1](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md).
-- **نسخهٔ فارسی سازوکار تخصیص:** [سیاست تخصیص و آزادسازی QZXB](docs/CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27_FA.md).
 - **Public economic overview:** [economics.html](economics.html).
 
 This policy is not an activated value-bearing Mainnet Genesis. The separate Q6GA v2 authorization remains zero-value Public Testnet only; release gates and independent verification remain mandatory.
