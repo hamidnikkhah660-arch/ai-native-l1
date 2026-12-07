@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">QRun symbol</title><desc id="desc">An orbital Q with connected intelligence and network nodes.</desc>
+<defs><linearGradient id="g" x1="15" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#35E7FF"/><stop offset=".52" stop-color="#168BFF"/><stop offset="1" stop-color="#8B5CFF"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<circle cx="60" cy="58" r="39" fill="none" stroke="url(#g)" stroke-width="8"/>
+<path d="M88 86 111 109" stroke="#35E7FF" stroke-width="9" stroke-linecap="round"/>
+<path d="M30 45 45 31 64 25 84 34M31 74 47 88 68 91" fill="none" stroke="#8B5CFF" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
+<g fill="#8CF5FF" stroke="#07111F" stroke-width="2" filter="url(#glow)"><circle cx="45" cy="31" r="5"/><circle cx="64" cy="25" r="5"/><circle cx="84" cy="34" r="5"/><circle cx="47" cy="88" r="5"/><circle cx="68" cy="91" r="5"/></g>
+<circle cx="60" cy="58" r="9" fill="#35E7FF"/>
+</svg>

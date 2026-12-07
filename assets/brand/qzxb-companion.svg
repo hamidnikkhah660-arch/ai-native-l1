@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+<title id="title">QZXB native asset companion mark</title>
+<defs><linearGradient id="gold" x1="25" y1="20" x2="135" y2="140"><stop stop-color="#F7D98B"/><stop offset="1" stop-color="#D9A441"/></linearGradient></defs>
+<path d="M80 9 143 45 143 115 80 151 17 115 17 45Z" fill="#0B1726" stroke="url(#gold)" stroke-width="4"/>
+<path d="M48 53Q48 35 80 35Q112 35 112 62Q112 78 94 91L54 119H113" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="113" cy="119" r="5" fill="#F7D98B"/>
+</svg>
