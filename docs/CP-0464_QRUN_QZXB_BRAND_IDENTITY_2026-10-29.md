@@ -11,7 +11,7 @@ Status: **Founder-selected naming direction recorded.** This is a project naming
 - **Acronym expansion:** Quantum Zeta eXecution Blockchain.
 - **Letter mapping:** Q = Quantum; Z = Zeta; X = eXecution; B = Blockchain.
 - **Ticker pronunciation:** Q-Z-X-B (read the four letters, not as a word).
-- **Short public usage:** “I bought QRun”; “QRun price”; “QRun Blockchain”; symbol/code shown as QZXB.
+- **Short public usage:** “QRun”; “QRun Blockchain”; “native coin ticker QZXB”.
 
 QRun is the short name people should remember and say. QZXB is the ticker/technical symbol used in wallets, node outputs, source code, transaction/accounting data, and any future market-data integration. The network name is QRun Blockchain. The expanded phrase explains the symbol; it does not replace the short brand in everyday speech.
 
@@ -29,7 +29,11 @@ Do not call the native coin “Qanvoryx” or “QX”: those labels belong to a
 
 ## 3. Technical and monetary identity remain separate
 
-This naming decision does not modify consensus or wallet derivation. The current QRun candidate identity, profile/Genesis commitments, owner account, 10B Genesis policy, fee-only block-production direction, and Mainnet release gates remain controlled by their respective versioned protocol records. Do not change network IDs or Genesis commitments merely to reflect a brand-wording change. The latest owner-directed monetary policy remains CP-0437: 10,000,000,000 QZXB at Genesis, zero subsequent minting, and zero block subsidy. A local candidate balance is not public Mainnet activation or proof of market value.
+This naming decision does not modify consensus, wallet derivation, network IDs, Genesis commitments, or protocol state. Do not change those values merely to reflect a brand-wording change.
+
+The current native-asset economic policy is **CP-0651-A**, under the CP-0651 parent ceiling: **7,000,000,000 QZXB gross accounting ceiling** and **zero block subsidy**. The policy's allocation ceilings, release conditions, owner schedule, and separate burn reserve must be read from the current [CP-0651-A policy](CP-0651A_QZXB_ALLOCATION_AND_RELEASE_POLICY_V1_2026-11-27.md) and [economics overview](../economics.html). Do not use superseded drafts or historical monetary figures as the current policy. An accounting ceiling is not proof that the corresponding tokens are issued, circulating, transferable, or available for exchange custody.
+
+A local candidate balance is not public Mainnet activation or proof of market value.
 
 ## 4. Brand-conflict and readiness note
 
@@ -39,7 +43,9 @@ Before major commercial promotion, domain acquisition, trademark registration, o
 
 ## 5. Current operational disclosure
 
-As of this date, the QRun/QZXB native node remains an experimental candidate: the live local node reports `mainnet=false`, height 0, and zero configured peers. No public QRun Mainnet, confirmed public price, QZXB/USDT pool, or public exchange listing is claimed by this branding decision. Keep all website, wallet, README and market statements aligned with that distinction.
+The QRun/QZXB native network remains an experimental technical-evaluation candidate. No value-bearing public QRun Mainnet, confirmed public QZXB price, QZXB/USDT pool, or public exchange listing is claimed here. The exchange-evaluation package is a zero-value technical-evaluation artifact, not authorization for custody, deposits, withdrawals, settlement, or real-value trading. For current release gates, Seed/RC distinctions, package scope and limitations, consult the [current technical status](../status.html) and [Exchange Evaluation RC dossier](../exchange-evaluation.html); those dated records take precedence over this brand decision for operational status.
+
+Keep website, wallet, README and market statements aligned with those current status disclosures. Do not imply that the use of “Quantum” in the name proves end-to-end post-quantum security.
 
 ## 6. Propagation scope
 
