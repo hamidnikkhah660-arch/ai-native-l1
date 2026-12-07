@@ -1,3 +1,5 @@
+> **Superseded historical decision (2026-10-29):** This 2026-10-20 working-identity proposal was superseded by [CP-0464 — QRun / QZXB Brand Identity](CP-0464_QRUN_QZXB_BRAND_IDENTITY_2026-10-29.md). The current public identity is **QRun** (brand), **QZXB** (native-coin ticker), and **QRun Blockchain** (network). Retain this file as historical decision evidence; do not use its former QuantumZXB naming direction as the current public identity.
+
 # Brand Identity Decision V02 — QuantumZXB / QZXB Candidate
 
 Date: 2026-10-20
